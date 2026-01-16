@@ -1,0 +1,1791 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickShow - Movie Slider</title>
+    <link rel="shortcut icon" href="logo.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.css"
+        integrity="sha512-kJlvECunwXftkPwyvHbclArO8wszgBGisiLeuDFwNM8ws+wKIw0sv1os3ClWZOcrEB2eRXULYUsm8OVRGJKwGA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-transparent text-white overflow-x-hidden">
+    <!-- background -->
+    <div class="fixed inset-0 min-h-screen w-full overflow-hidden -z-20">
+        <div class="absolute inset-0 bg-[#0a0505]"></div>
+        <div class="absolute top-10 left-10 w-96 h-96 bg-red-900 rounded-full blur-3xl opacity-50"></div>
+        <div class="absolute bottom-16 right-16 w-120 h-120 bg-red-900 rounded-full blur-3xl opacity-50"></div>
+        <div class="absolute top-32 right-40 w-64 h-64 bg-red-900 rounded-full blur-2xl opacity-40"></div>
+        <div class="absolute bottom-40 left-32 w-80 h-80 bg-red-900 rounded-full blur-2xl opacity-40"></div>
+    </div>
+    <!-- navbar -->
+    <nav id="main-nav"
+        class="fixed top-0 left-0 w-full z-[100] px-2 py-8 transition-all duration-700 pointer-events-none">
+        <div class="max-w-7xl mx-auto flex items-center justify-between pointer-events-auto">
+
+            <div class="flex items-center group cursor-pointer">
+                <div class="relative flex items-center gap-2">
+                    <div
+                        class="w-2 h-8 bg-red-600 rounded-full group-hover:h-10 transition-all duration-500 shadow-[0_0_15px_rgba(220,38,38,0.5)]">
+                    </div>
+                    <span class="text-3xl font-black text-white tracking-tighter italic">
+                        <span class="text-red-600 not-italic">Q</span>uick<span class="text-red-600">S.</span>
+                    </span>
+                </div>
+            </div>
+
+            <div class="hidden md:block relative">
+                <div
+                    class="relative bg-black/40 backdrop-blur-3xl border border-white/10 rounded-[30px] p-1.5 shadow-2xl">
+                    <div id="nav-slider"
+                        class="absolute top-1.5 left-1.5 h-[calc(100%-12px)] bg-gradient-to-r from-red-600 to-red-500 rounded-[25px] transition-all duration-[600ms] ease-[cubic-bezier(0.34,1.56,0.64,1)] z-0 shadow-lg shadow-red-600/30">
+                        <div class="absolute top-0 left-0 w-full h-[1px] bg-white/20 rounded-full"></div>
+                    </div>
+                    <ul class="relative z-10 flex items-center list-none m-0 p-0">
+                        <li><a href="index.html"
+                                class="nav-link px-8 py-3.5 text-[11px] font-black uppercase tracking-[0.2em] inline-block">Home</a>
+                        </li>
+                        <li><a href="movies.html"
+                                class="nav-link px-8 py-3.5 text-[11px] font-black uppercase tracking-[0.2em] inline-block">Movies</a>
+                        </li>
+                        <li><a href="theaters.html"
+                                class="nav-link px-8 py-3.5 text-[11px] font-black uppercase tracking-[0.2em] inline-block">Theaters</a>
+                        </li>
+                        <li><a href="releases.html"
+                                class="nav-link px-8 py-3.5 text-[11px] font-black uppercase tracking-[0.2em] inline-block">Releases</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <div class="flex items-center bg-black/40 border border-white/5 rounded-2xl p-1 backdrop-blur-xl">
+                    <div id="search-box" class="flex items-center overflow-hidden transition-all duration-500 w-10">
+                        <button onclick="toggleSearch()"
+                            class="w-10 h-10 flex-shrink-0 flex items-center justify-center text-gray-400 hover:text-white transition-colors">
+                            <i class="ri-search-line text-lg"></i>
+                        </button>
+                        <input type="text" id="search-input" placeholder="Search..."
+                            class="bg-transparent border-none outline-none text-white text-[12px] w-full px-2 opacity-0 transition-opacity">
+                    </div>
+                    <div class="w-[1px] h-4 bg-white/10 mx-1"></div>
+                    <a href="watch later.html">
+                         <button title="Watch Later"
+                        class="relative w-10 h-10 flex items-center justify-center text-gray-400 hover:text-red-500 transition-all">
+                        <i class="ri-time-line text-lg"></i>
+                        <span
+                            class="absolute top-2.5 right-2.5 w-1.5 h-1.5 bg-red-600 rounded-full shadow-[0_0_5px_#dc2626]"></span>
+                    </button>
+                    </a>
+                   
+                </div>
+                <a href="vip.html">
+                    <button
+                    class="group relative flex items-center gap-2 px-6 py-3.5 rounded-2xl transition-all duration-500 hover:scale-110 active:scale-95 overflow-hidden shadow-[0_0_50px_rgba(251,191,36,0.15)]">
+                    <div
+                        class="absolute inset-0 bg-[conic-gradient(from_0deg,transparent_30%,#fbbf24,transparent_60%,#fbbf24)] animate-spin-slow group-hover:animate-spin-fast">
+                    </div>
+                    <div class="absolute inset-[1.5px] bg-[#080808] rounded-[15px] z-10"></div>
+                    <div class="relative z-20 flex items-center gap-2.5">
+                        <i class="ri-vip-crown-fill text-amber-500 text-base"></i>
+                        <span
+                            class="text-[10px] font-black uppercase tracking-[0.2em] bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-500 bg-clip-text text-transparent">Get
+                            VIP</span>
+                    </div>
+                    <div
+                        class="absolute top-0 -inset-full h-full w-[200%] z-30 block transform -skew-x-[30deg] bg-gradient-to-r from-transparent via-white/30 to-transparent group-hover:animate-laser-swipe">
+                    </div>
+                </button>
+                </a>
+                
+                <a href="login.html">
+                    <button
+                    class="group relative px-7 py-3.5 bg-white rounded-2xl overflow-hidden transition-all duration-500 hover:shadow-[0_0_20px_rgba(255,255,255,0.1)] active:scale-95">
+                    <span
+                        class="relative z-10 text-[10px] font-black uppercase tracking-[0.2em] text-black group-hover:text-white transition-colors duration-500">Login</span>
+                    <div
+                        class="absolute inset-0 bg-red-600 translate-y-full group-hover:translate-y-0 transition-transform duration-500">
+                    </div>
+                </button>
+                </a>
+                
+            </div>
+        </div>
+    </nav>
+    <!-- spacing -->
+    <div class="w-full h-32 bg-transparent"></div>
+    <!-- heading -->
+    <section class="mt-8 bg-transparent relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col items-center">
+
+                <div class="w-12 h-1 bg-red-600 rounded-full mb-4 shadow-[0_0_20px_#dc2626]"></div>
+
+                <h2 class="text-center">
+                    <span class="block text-[12px] text-zinc-500 uppercase tracking-[0.6em] font-bold mb-2">
+                        Premium Selection
+                    </span>
+                    <span
+                        class="text-5xl md:text-7xl font-black tracking-tighter flex items-center justify-center gap-3">
+                        <span class="bg-gradient-to-b from-white to-zinc-400 bg-clip-text text-transparent">
+                            ALL
+                        </span>
+                        <span class="text-white relative">
+                            MOVIES
+                            <span
+                                class="absolute -top-1 -right-3 w-2 h-2 bg-red-600 rounded-full animate-pulse shadow-[0_0_10px_#dc2626]"></span>
+                        </span>
+                    </span>
+                </h2>
+
+                <div class="mt-6 px-4 py-2 bg-white/5 backdrop-blur-md border border-white/10 rounded-full">
+                    <p class="text-[10px] text-zinc-400 font-medium uppercase tracking-[0.2em]">
+                        Over <span class="text-white font-bold">2,500+</span> Titles Available
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <!-- Hollywood Movies Section -->
+    <section class="mt-8 md:mt-27">
+        <section class="max-w-400 mx-auto pt-8 md:pt-16 px-4">
+
+            <div class="mb-8 mt-8">
+                <p class="text-red-600 text-sm font-bold tracking-widest mb-2">TRENDING NOW</p>
+                <h1 class="text-4xl md:text-6xl font-bold mb-4">
+                    HOLLYWOOD <span class="text-gray-500 italic font-light">Movies</span>
+                </h1>
+                <div class="w-full h-[2px] bg-gradient-to-r from-red-600 to-transparent"></div>
+            </div>
+            <div class="relative group">
+                <div class="overflow-hidden rounded-3xl p-4">
+                    <div
+                        class="slider flex transition-transform duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] gap-4 md:gap-6 flex-wrap md:flex-nowrap">
+
+                        <div
+                            class="movie-card shine-effect shrink-0 w-full sm:w-[calc(50%-8px)] md:w-[calc(50%-12px)] lg:w-[calc(25%-18px)] aspect-2/3 relative rounded-2xl overflow-hidden group/card bg-gray-900 border border-white/5 shadow-2xl transition-all duration-500 hover:border-red-600/50">
+                            <img src="/img/movies/h1.jpg" alt="Tron Ares"
+                                class="w-full h-full object-cover transition-transform duration-1000 group-hover/card:scale-110 group-hover/card:blur-[2px]">
+
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent opacity-0 group-hover/card:opacity-100 transition-all duration-500 flex flex-col justify-end p-4 md:p-6">
+                                <div class="title-anim opacity-0 mb-2">
+                                    <span class="text-red-600 text-[10px] font-bold uppercase tracking-widest">A Sci-Fi
+                                        Action Film</span>
+                                    <h3 class="text-white text-lg md:text-2xl font-black uppercase italic leading-none">
+                                        Tron Ares
+                                    </h3>
+                                </div>
+                                <div class="genre-anim opacity-0 mb-2 md:mb-4 text-xs font-medium text-gray-400">
+                                    Sci-Fi • Action • Adventure • 2h 15m
+                                </div>
+                                <div class="desc-anim opacity-0 mb-4 md:mb-6 hidden md:block">
+                                    <p class="text-gray-400 text-xs leading-relaxed line-clamp-2">A program enters the
+                                        real world in this thrilling sci-fi adventure.</p>
+                                </div>
+
+                                <div class="space-y-2 md:space-y-3">
+                                    <button
+                                        class="btn-anim-1 opacity-0 w-full flex items-center justify-center gap-2 bg-red-600 hover:bg-red-500 text-white py-2 md:py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest transition-all duration-300 active:scale-95 glow-red">
+                                        <svg class="w-3 h-3 md:w-4 md:h-4" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M8 5v14l11-7z" />
+                                        </svg>
+                                        Watch Trailer
+                                    </button>
+                                    <button
+                                        class="btn-anim-2 opacity-0 w-full flex items-center justify-center gap-2 bg-white/10 hover:bg-white text-white hover:text-black border border-white/20 py-2 md:py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest transition-all duration-300 backdrop-blur-md">
+                                        🎟️ Book Tickets
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div
+                            class="movie-card shine-effect shrink-0 w-full sm:w-[calc(50%-8px)] md:w-[calc(50%-12px)] lg:w-[calc(25%-18px)] aspect-2/3 relative rounded-2xl overflow-hidden group/card bg-gray-900 border border-white/5 shadow-2xl transition-all duration-500 hover:border-red-600/50">
+                            <img src="/img/movies/h2.jpg" alt="Thunderbolts"
+                                class="w-full h-full object-cover transition-transform duration-1000 group-hover/card:scale-110 group-hover/card:blur-[2px]">
+
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent opacity-0 group-hover/card:opacity-100 transition-all duration-500 flex flex-col justify-end p-4 md:p-6">
+                                <div class="title-anim opacity-0 mb-2">
+                                    <span class="text-red-600 text-[10px] font-bold uppercase tracking-widest">
+                                        A Marvel Studios Film
+                                    </span>
+                                    <h3 class="text-white text-lg md:text-2xl font-black uppercase italic leading-none">
+                                        Thunderbolts
+                                    </h3>
+                                </div>
+                                <div class="genre-anim opacity-0 mb-2 md:mb-4 text-xs font-medium text-gray-400">
+                                    Action | Adventure | Superhero • 2h 25m
+                                </div>
+                                <div class="desc-anim opacity-0 mb-4 md:mb-6 hidden md:block">
+                                    <p class="text-gray-400 text-xs leading-relaxed line-clamp-2">A team of anti-heroes
+                                        comes together for a dangerous mission.</p>
+                                </div>
+
+                                <div class="space-y-2 md:space-y-3">
+                                    <button
+                                        class="btn-anim-1 opacity-0 w-full flex items-center justify-center gap-2 bg-red-600 hover:bg-red-500 text-white py-2 md:py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest transition-all duration-300 active:scale-95 glow-red">
+                                        <svg class="w-3 h-3 md:w-4 md:h-4" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M8 5v14l11-7z" />
+                                        </svg>
+                                        Watch Trailer
+                                    </button>
+                                    <button
+                                        class="btn-anim-2 opacity-0 w-full flex items-center justify-center gap-2 bg-white/10 hover:bg-white text-white hover:text-black border border-white/20 py-2 md:py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest transition-all duration-300 backdrop-blur-md">
+                                        🎟️ Book Tickets
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+
+
+                        <div
+                            class="movie-card shine-effect shrink-0 w-full sm:w-[calc(50%-8px)] md:w-[calc(50%-12px)] lg:w-[calc(25%-18px)] aspect-2/3 relative rounded-2xl overflow-hidden group/card bg-gray-900 border border-white/5 shadow-2xl transition-all duration-500 hover:border-red-600/50">
+                            <img src="/img/movies/h3.jpg" alt="Mickey 17"
+                                class="w-full h-full object-cover transition-transform duration-1000 group-hover/card:scale-110 group-hover/card:blur-[2px]">
+
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent opacity-0 group-hover/card:opacity-100 transition-all duration-500 flex flex-col justify-end p-4 md:p-6">
+                                <div class="title-anim opacity-0 mb-2">
+                                    <span class="text-red-600 text-[10px] font-bold uppercase tracking-widest">A Bong
+                                        Joon-ho Film</span>
+                                    <h3 class="text-white text-lg md:text-2xl font-black uppercase italic leading-none">
+                                        Mickey 17
+                                    </h3>
+                                </div>
+                                <div class="genre-anim opacity-0 mb-2 md:mb-4 text-xs font-medium text-gray-400">
+                                    Sci-Fi | Drama | Mystery • 2h 18m
+                                </div>
+                                <div class="desc-anim opacity-0 mb-4 md:mb-6 hidden md:block">
+                                    <p class="text-gray-400 text-xs leading-relaxed line-clamp-2">An expendable employee
+                                        is sent to colonize an ice world.</p>
+                                </div>
+
+                                <div class="space-y-2 md:space-y-3">
+                                    <button
+                                        class="btn-anim-1 opacity-0 w-full flex items-center justify-center gap-2 bg-red-600 hover:bg-red-500 text-white py-2 md:py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest transition-all duration-300 active:scale-95 glow-red">
+                                        <svg class="w-3 h-3 md:w-4 md:h-4" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M8 5v14l11-7z" />
+                                        </svg>
+                                        Watch Trailer
+                                    </button>
+                                    <button
+                                        class="btn-anim-2 opacity-0 w-full flex items-center justify-center gap-2 bg-white/10 hover:bg-white text-white hover:text-black border border-white/20 py-2 md:py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest transition-all duration-300 backdrop-blur-md">
+                                        🎟️ Book Tickets
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div
+                            class="movie-card shine-effect flex-shrink-0 w-full sm:w-[calc(50%-8px)] md:w-[calc(50%-12px)] lg:w-[calc(25%-18px)] aspect-[2/3] relative rounded-2xl overflow-hidden group/card bg-gray-900 border border-white/5 shadow-2xl transition-all duration-500 hover:border-red-600/50">
+                            <img src="/img/movies/h4.jpg" alt="F1"
+                                class="w-full h-full object-cover transition-transform duration-1000 group-hover/card:scale-110 group-hover/card:blur-[2px]">
+
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent opacity-0 group-hover/card:opacity-100 transition-all duration-500 flex flex-col justify-end p-4 md:p-6">
+                                <div class="title-anim opacity-0 mb-2">
+                                    <span class="text-red-600 text-[10px] font-bold uppercase tracking-widest">A Sports
+                                        Drama Film</span>
+                                    <h3 class="text-white text-lg md:text-2xl font-black uppercase italic leading-none">
+                                        F1
+                                    </h3>
+                                </div>
+                                <div class="genre-anim opacity-0 mb-2 md:mb-4 text-xs font-medium text-gray-400">
+                                    Action | Sports | Drama • 2h 35m
+                                </div>
+                                <div class="desc-anim opacity-0 mb-4 md:mb-6 hidden md:block">
+                                    <p class="text-gray-400 text-xs leading-relaxed line-clamp-2">The high-speed world
+                                        of Formula 1 racing comes to life.</p>
+                                </div>
+
+                                <div class="space-y-2 md:space-y-3">
+                                    <button
+                                        class="btn-anim-1 opacity-0 w-full flex items-center justify-center gap-2 bg-red-600 hover:bg-red-500 text-white py-2 md:py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest transition-all duration-300 active:scale-95 glow-red">
+                                        <svg class="w-3 h-3 md:w-4 md:h-4" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M8 5v14l11-7z" />
+                                        </svg>
+                                        Watch Trailer
+                                    </button>
+                                    <button
+                                        class="btn-anim-2 opacity-0 w-full flex items-center justify-center gap-2 bg-white/10 hover:bg-white text-white hover:text-black border border-white/20 py-2 md:py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest transition-all duration-300 backdrop-blur-md">
+                                        🎟️ Book Tickets
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </section>
+    <!-- New Hollywood Movies Section -->
+    <section class=" ">
+        <section class="max-w-400 mx-auto px-4">
+            <div class="relative group">
+                <div class="overflow-hidden rounded-3xl p-4">
+                    <div
+                        class="slider flex transition-transform duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] gap-4 md:gap-6 flex-wrap md:flex-nowrap">
+                        <div
+                            class="movie-card shine-effect shrink-0 w-full sm:w-[calc(50%-8px)] md:w-[calc(50%-12px)] lg:w-[calc(25%-18px)] aspect-2/3 relative rounded-2xl overflow-hidden group/card bg-gray-900 border border-white/5 shadow-2xl transition-all duration-500 hover:border-red-600/50">
+                            <img src="/img/movies/h5.jpg" alt="Captain America Brave New World"
+                                class="w-full h-full object-cover transition-transform duration-1000 group-hover/card:scale-110 group-hover/card:blur-[2px]">
+
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent opacity-0 group-hover/card:opacity-100 transition-all duration-500 flex flex-col justify-end p-4 md:p-6">
+                                <div class="title-anim opacity-0 mb-2">
+                                    <span class="text-red-600 text-[10px] font-bold uppercase tracking-widest">A Marvel
+                                        Studios Film</span>
+                                    <h3 class="text-white text-lg md:text-2xl font-black uppercase italic leading-none">
+                                        Captain America: Brave New World
+                                    </h3>
+                                </div>
+                                <div class="genre-anim opacity-0 mb-2 md:mb-4 text-xs font-medium text-gray-400">
+                                    Action • Superhero • Adventure • 2h 28m
+                                </div>
+                                <div class="desc-anim opacity-0 mb-4 md:mb-6 hidden md:block">
+                                    <p class="text-gray-400 text-xs leading-relaxed line-clamp-2">Sam Wilson takes on
+                                        the mantle of Captain America in a new world order.</p>
+                                </div>
+
+                                <div class="space-y-2 md:space-y-3">
+                                    <button
+                                        class="btn-anim-1 opacity-0 w-full flex items-center justify-center gap-2 bg-red-600 hover:bg-red-500 text-white py-2 md:py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest transition-all duration-300 active:scale-95 glow-red">
+                                        <svg class="w-3 h-3 md:w-4 md:h-4" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M8 5v14l11-7z" />
+                                        </svg>
+                                        Watch Trailer
+                                    </button>
+                                    <button
+                                        class="btn-anim-2 opacity-0 w-full flex items-center justify-center gap-2 bg-white/10 hover:bg-white text-white hover:text-black border border-white/20 py-2 md:py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest transition-all duration-300 backdrop-blur-md">
+                                        🎟️ Book Tickets
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div
+                            class="movie-card shine-effect shrink-0 w-full sm:w-[calc(50%-8px)] md:w-[calc(50%-12px)] lg:w-[calc(25%-18px)] aspect-2/3 relative rounded-2xl overflow-hidden group/card bg-gray-900 border border-white/5 shadow-2xl transition-all duration-500 hover:border-red-600/50">
+                            <img src="/img/movies/h6.jpg" alt="The Black Phone 2"
+                                class="w-full h-full object-cover transition-transform duration-1000 group-hover/card:scale-110 group-hover/card:blur-[2px]">
+
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent opacity-0 group-hover/card:opacity-100 transition-all duration-500 flex flex-col justify-end p-4 md:p-6">
+                                <div class="title-anim opacity-0 mb-2">
+                                    <span class="text-red-600 text-[10px] font-bold uppercase tracking-widest">
+                                        A Horror Thriller Film
+                                    </span>
+                                    <h3 class="text-white text-lg md:text-2xl font-black uppercase italic leading-none">
+                                        The Black Phone 2
+                                    </h3>
+                                </div>
+                                <div class="genre-anim opacity-0 mb-2 md:mb-4 text-xs font-medium text-gray-400">
+                                    Horror | Thriller | Mystery • 1h 58m
+                                </div>
+                                <div class="desc-anim opacity-0 mb-4 md:mb-6 hidden md:block">
+                                    <p class="text-gray-400 text-xs leading-relaxed line-clamp-2">The terrifying sequel
+                                        to the hit horror film about a mysterious phone.</p>
+                                </div>
+
+                                <div class="space-y-2 md:space-y-3">
+                                    <button
+                                        class="btn-anim-1 opacity-0 w-full flex items-center justify-center gap-2 bg-red-600 hover:bg-red-500 text-white py-2 md:py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest transition-all duration-300 active:scale-95 glow-red">
+                                        <svg class="w-3 h-3 md:w-4 md:h-4" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M8 5v14l11-7z" />
+                                        </svg>
+                                        Watch Trailer
+                                    </button>
+                                    <button
+                                        class="btn-anim-2 opacity-0 w-full flex items-center justify-center gap-2 bg-white/10 hover:bg-white text-white hover:text-black border border-white/20 py-2 md:py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest transition-all duration-300 backdrop-blur-md">
+                                        🎟️ Book Tickets
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+
+
+                        <div
+                            class="movie-card shine-effect shrink-0 w-full sm:w-[calc(50%-8px)] md:w-[calc(50%-12px)] lg:w-[calc(25%-18px)] aspect-2/3 relative rounded-2xl overflow-hidden group/card bg-gray-900 border border-white/5 shadow-2xl transition-all duration-500 hover:border-red-600/50">
+                            <img src="/img/movies/h7.jpg" alt="Black in Action"
+                                class="w-full h-full object-cover transition-transform duration-1000 group-hover/card:scale-110 group-hover/card:blur-[2px]">
+
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent opacity-0 group-hover/card:opacity-100 transition-all duration-500 flex flex-col justify-end p-4 md:p-6">
+                                <div class="title-anim opacity-0 mb-2">
+                                    <span class="text-red-600 text-[10px] font-bold uppercase tracking-widest">An Action
+                                        Comedy Film</span>
+                                    <h3 class="text-white text-lg md:text-2xl font-black uppercase italic leading-none">
+                                        Black in Action
+                                    </h3>
+                                </div>
+                                <div class="genre-anim opacity-0 mb-2 md:mb-4 text-xs font-medium text-gray-400">
+                                    Action | Comedy | Adventure • 1h 52m
+                                </div>
+                                <div class="desc-anim opacity-0 mb-4 md:mb-6 hidden md:block">
+                                    <p class="text-gray-400 text-xs leading-relaxed line-clamp-2">A hilarious
+                                        action-packed adventure with unexpected twists.</p>
+                                </div>
+
+                                <div class="space-y-2 md:space-y-3">
+                                    <button
+                                        class="btn-anim-1 opacity-0 w-full flex items-center justify-center gap-2 bg-red-600 hover:bg-red-500 text-white py-2 md:py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest transition-all duration-300 active:scale-95 glow-red">
+                                        <svg class="w-3 h-3 md:w-4 md:h-4" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M8 5v14l11-7z" />
+                                        </svg>
+                                        Watch Trailer
+                                    </button>
+                                    <button
+                                        class="btn-anim-2 opacity-0 w-full flex items-center justify-center gap-2 bg-white/10 hover:bg-white text-white hover:text-black border border-white/20 py-2 md:py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest transition-all duration-300 backdrop-blur-md">
+                                        🎟️ Book Tickets
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div
+                            class="movie-card shine-effect flex-shrink-0 w-full sm:w-[calc(50%-8px)] md:w-[calc(50%-12px)] lg:w-[calc(25%-18px)] aspect-[2/3] relative rounded-2xl overflow-hidden group/card bg-gray-900 border border-white/5 shadow-2xl transition-all duration-500 hover:border-red-600/50">
+                            <img src="/img/movies/h8.jpg" alt="Bring Her Home"
+                                class="w-full h-full object-cover transition-transform duration-1000 group-hover/card:scale-110 group-hover/card:blur-[2px]">
+
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent opacity-0 group-hover/card:opacity-100 transition-all duration-500 flex flex-col justify-end p-4 md:p-6">
+                                <div class="title-anim opacity-0 mb-2">
+                                    <span class="text-red-600 text-[10px] font-bold uppercase tracking-widest">A
+                                        Thriller Drama Film</span>
+                                    <h3 class="text-white text-lg md:text-2xl font-black uppercase italic leading-none">
+                                        Bring Her Home
+                                    </h3>
+                                </div>
+                                <div class="genre-anim opacity-0 mb-2 md:mb-4 text-xs font-medium text-gray-400">
+                                    Thriller | Drama | Mystery • 2h 08m
+                                </div>
+                                <div class="desc-anim opacity-0 mb-4 md:mb-6 hidden md:block">
+                                    <p class="text-gray-400 text-xs leading-relaxed line-clamp-2">A father's desperate
+                                        search for his missing daughter leads to dark secrets.</p>
+                                </div>
+
+                                <div class="space-y-2 md:space-y-3">
+                                    <button
+                                        class="btn-anim-1 opacity-0 w-full flex items-center justify-center gap-2 bg-red-600 hover:bg-red-500 text-white py-2 md:py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest transition-all duration-300 active:scale-95 glow-red">
+                                        <svg class="w-3 h-3 md:w-4 md:h-4" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M8 5v14l11-7z" />
+                                        </svg>
+                                        Watch Trailer
+                                    </button>
+                                    <button
+                                        class="btn-anim-2 opacity-0 w-full flex items-center justify-center gap-2 bg-white/10 hover:bg-white text-white hover:text-black border border-white/20 py-2 md:py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest transition-all duration-300 backdrop-blur-md">
+                                        🎟️ Book Tickets
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </section>
+    <!-- New Hollywood Movies Section -->
+    <section class="">
+        <section class="max-w-400 mx-auto px-4">
+            <div class="relative group">
+                <div class="overflow-hidden rounded-3xl p-4">
+                    <div
+                        class="slider flex transition-transform duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] gap-4 md:gap-6 flex-wrap md:flex-nowrap">
+                        <div
+                            class="movie-card shine-effect shrink-0 w-full sm:w-[calc(50%-8px)] md:w-[calc(50%-12px)] lg:w-[calc(25%-18px)] aspect-2/3 relative rounded-2xl overflow-hidden group/card bg-gray-900 border border-white/5 shadow-2xl transition-all duration-500 hover:border-red-600/50">
+                            <img src="/img/movies/h9.jpg" alt="The Accountant 2"
+                                class="w-full h-full object-cover transition-transform duration-1000 group-hover/card:scale-110 group-hover/card:blur-[2px]">
+
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent opacity-0 group-hover/card:opacity-100 transition-all duration-500 flex flex-col justify-end p-4 md:p-6">
+                                <div class="title-anim opacity-0 mb-2">
+                                    <span class="text-red-600 text-[10px] font-bold uppercase tracking-widest">A
+                                        Thriller Action Film</span>
+                                    <h3 class="text-white text-lg md:text-2xl font-black uppercase italic leading-none">
+                                        The Accountant 2
+                                    </h3>
+                                </div>
+                                <div class="genre-anim opacity-0 mb-2 md:mb-4 text-xs font-medium text-gray-400">
+                                    Thriller • Action • Crime • 2h 18m
+                                </div>
+                                <div class="desc-anim opacity-0 mb-4 md:mb-6 hidden md:block">
+                                    <p class="text-gray-400 text-xs leading-relaxed line-clamp-2">Christian Wolff
+                                        returns for another high-stakes accounting job with deadly consequences.</p>
+                                </div>
+
+                                <div class="space-y-2 md:space-y-3">
+                                    <button
+                                        class="btn-anim-1 opacity-0 w-full flex items-center justify-center gap-2 bg-red-600 hover:bg-red-500 text-white py-2 md:py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest transition-all duration-300 active:scale-95 glow-red">
+                                        <svg class="w-3 h-3 md:w-4 md:h-4" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M8 5v14l11-7z" />
+                                        </svg>
+                                        Watch Trailer
+                                    </button>
+                                    <button
+                                        class="btn-anim-2 opacity-0 w-full flex items-center justify-center gap-2 bg-white/10 hover:bg-white text-white hover:text-black border border-white/20 py-2 md:py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest transition-all duration-300 backdrop-blur-md">
+                                        🎟️ Book Tickets
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div
+                            class="movie-card shine-effect shrink-0 w-full sm:w-[calc(50%-8px)] md:w-[calc(50%-12px)] lg:w-[calc(25%-18px)] aspect-2/3 relative rounded-2xl overflow-hidden group/card bg-gray-900 border border-white/5 shadow-2xl transition-all duration-500 hover:border-red-600/50">
+                            <img src="/img/movies/h10.jpg" alt="A Working Man"
+                                class="w-full h-full object-cover transition-transform duration-1000 group-hover/card:scale-110 group-hover/card:blur-[2px]">
+
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent opacity-0 group-hover/card:opacity-100 transition-all duration-500 flex flex-col justify-end p-4 md:p-6">
+                                <div class="title-anim opacity-0 mb-2">
+                                    <span class="text-red-600 text-[10px] font-bold uppercase tracking-widest">
+                                        A Drama Film
+                                    </span>
+                                    <h3 class="text-white text-lg md:text-2xl font-black uppercase italic leading-none">
+                                        A Working Man
+                                    </h3>
+                                </div>
+                                <div class="genre-anim opacity-0 mb-2 md:mb-4 text-xs font-medium text-gray-400">
+                                    Drama | Biography | Family • 1h 52m
+                                </div>
+                                <div class="desc-anim opacity-0 mb-4 md:mb-6 hidden md:block">
+                                    <p class="text-gray-400 text-xs leading-relaxed line-clamp-2">A heartfelt story
+                                        about an ordinary man's extraordinary journey through life's challenges.</p>
+                                </div>
+
+                                <div class="space-y-2 md:space-y-3">
+                                    <button
+                                        class="btn-anim-1 opacity-0 w-full flex items-center justify-center gap-2 bg-red-600 hover:bg-red-500 text-white py-2 md:py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest transition-all duration-300 active:scale-95 glow-red">
+                                        <svg class="w-3 h-3 md:w-4 md:h-4" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M8 5v14l11-7z" />
+                                        </svg>
+                                        Watch Trailer
+                                    </button>
+                                    <button
+                                        class="btn-anim-2 opacity-0 w-full flex items-center justify-center gap-2 bg-white/10 hover:bg-white text-white hover:text-black border border-white/20 py-2 md:py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest transition-all duration-300 backdrop-blur-md">
+                                        🎟️ Book Tickets
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+
+
+                        <div
+                            class="movie-card shine-effect shrink-0 w-full sm:w-[calc(50%-8px)] md:w-[calc(50%-12px)] lg:w-[calc(25%-18px)] aspect-2/3 relative rounded-2xl overflow-hidden group/card bg-gray-900 border border-white/5 shadow-2xl transition-all duration-500 hover:border-red-600/50">
+                            <img src="/img/movies/h11.jpg" alt="28 Years Later"
+                                class="w-full h-full object-cover transition-transform duration-1000 group-hover/card:scale-110 group-hover/card:blur-[2px]">
+
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent opacity-0 group-hover/card:opacity-100 transition-all duration-500 flex flex-col justify-end p-4 md:p-6">
+                                <div class="title-anim opacity-0 mb-2">
+                                    <span class="text-red-600 text-[10px] font-bold uppercase tracking-widest">A Horror
+                                        Sequel Film</span>
+                                    <h3 class="text-white text-lg md:text-2xl font-black uppercase italic leading-none">
+                                        28 Years Later
+                                    </h3>
+                                </div>
+                                <div class="genre-anim opacity-0 mb-2 md:mb-4 text-xs font-medium text-gray-400">
+                                    Horror | Thriller | Sci-Fi • 1h 58m
+                                </div>
+                                <div class="desc-anim opacity-0 mb-4 md:mb-6 hidden md:block">
+                                    <p class="text-gray-400 text-xs leading-relaxed line-clamp-2">The long-awaited
+                                        sequel returns to a world devastated by the rage virus decades later.</p>
+                                </div>
+
+                                <div class="space-y-2 md:space-y-3">
+                                    <button
+                                        class="btn-anim-1 opacity-0 w-full flex items-center justify-center gap-2 bg-red-600 hover:bg-red-500 text-white py-2 md:py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest transition-all duration-300 active:scale-95 glow-red">
+                                        <svg class="w-3 h-3 md:w-4 md:h-4" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M8 5v14l11-7z" />
+                                        </svg>
+                                        Watch Trailer
+                                    </button>
+                                    <button
+                                        class="btn-anim-2 opacity-0 w-full flex items-center justify-center gap-2 bg-white/10 hover:bg-white text-white hover:text-black border border-white/20 py-2 md:py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest transition-all duration-300 backdrop-blur-md">
+                                        🎟️ Book Tickets
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div
+                            class="movie-card shine-effect flex-shrink-0 w-full sm:w-[calc(50%-8px)] md:w-[calc(50%-12px)] lg:w-[calc(25%-18px)] aspect-[2/3] relative rounded-2xl overflow-hidden group/card bg-gray-900 border border-white/5 shadow-2xl transition-all duration-500 hover:border-red-600/50">
+                            <img src="/img/movies/h12.jpg" alt="Only Monsters Play God"
+                                class="w-full h-full object-cover transition-transform duration-1000 group-hover/card:scale-110 group-hover/card:blur-[2px]">
+
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent opacity-0 group-hover/card:opacity-100 transition-all duration-500 flex flex-col justify-end p-4 md:p-6">
+                                <div class="title-anim opacity-0 mb-2">
+                                    <span class="text-red-600 text-[10px] font-bold uppercase tracking-widest">A
+                                        Psychological Thriller Film</span>
+                                    <h3 class="text-white text-lg md:text-2xl font-black uppercase italic leading-none">
+                                        Only Monsters Play God
+                                    </h3>
+                                </div>
+                                <div class="genre-anim opacity-0 mb-2 md:mb-4 text-xs font-medium text-gray-400">
+                                    Thriller | Drama | Mystery • 2h 12m
+                                </div>
+                                <div class="desc-anim opacity-0 mb-4 md:mb-6 hidden md:block">
+                                    <p class="text-gray-400 text-xs leading-relaxed line-clamp-2">A psychological
+                                        thriller exploring the dark side of human nature and power.</p>
+                                </div>
+
+                                <div class="space-y-2 md:space-y-3">
+                                    <button
+                                        class="btn-anim-1 opacity-0 w-full flex items-center justify-center gap-2 bg-red-600 hover:bg-red-500 text-white py-2 md:py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest transition-all duration-300 active:scale-95 glow-red">
+                                        <svg class="w-3 h-3 md:w-4 md:h-4" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M8 5v14l11-7z" />
+                                        </svg>
+                                        Watch Trailer
+                                    </button>
+                                    <button
+                                        class="btn-anim-2 opacity-0 w-full flex items-center justify-center gap-2 bg-white/10 hover:bg-white text-white hover:text-black border border-white/20 py-2 md:py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest transition-all duration-300 backdrop-blur-md">
+                                        🎟️ Book Tickets
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="flex justify-center mt-12 mb-10">
+            <button
+                class="group relative px-8 py-3.5 bg-transparent rounded-full transition-all duration-500 hover:scale-105 active:scale-95">
+
+                <div
+                    class="absolute inset-0 rounded-full bg-red-600/20 blur-lg opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                </div>
+
+                <div class="absolute inset-0 p-[1.5px] rounded-full overflow-hidden">
+                    <div
+                        class="absolute inset-[-500%] bg-[conic-gradient(from_90deg_at_50%_50%,#fff_0%,#EF4444_5%,#000_20%)] group-hover:animate-[spin_3s_linear_infinite] opacity-40 group-hover:opacity-100 transition-opacity duration-500">
+                    </div>
+                    <div class="absolute inset-[1.5px] bg-[#0a0a0a] rounded-full"></div>
+                </div>
+
+                <div class="relative flex items-center gap-3">
+                    <div class="flex items-center justify-center">
+                        <span class="absolute h-2 w-2 rounded-full bg-red-500/40 animate-ping"></span>
+                        <span class="relative h-1.5 w-1.5 rounded-full bg-red-600"></span>
+                    </div>
+
+                    <span
+                        class="text-white text-[10px] font-bold uppercase tracking-[0.3em] transition-all duration-500 group-hover:text-red-500">
+                        Explore All
+                    </span>
+
+                    <div
+                        class="relative flex items-center justify-center w-6 h-6 rounded-full border border-white/10 bg-white/5 transition-all duration-500 group-hover:border-red-600/30">
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                            class="w-3 h-3 text-gray-400 group-hover:text-white transition-transform duration-500 group-hover:translate-y-0.5"
+                            fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </div>
+                </div>
+            </button>
+        </div>
+    </section>
+    <!-- series Movies Section -->
+    <section class="mt-8 md:mt-27">
+        <section class="max-w-400 mx-auto pt-8 md:pt-16   px-4">
+
+            <div class="mb-8 mt-8">
+                <p class="text-red-600 text-sm font-bold tracking-widest mb-2">TRENDING NOW</p>
+                <h1 class="text-4xl md:text-6xl font-bold mb-4">
+                    Series<span class="text-gray-500 italic font-light"> Beast</span>
+                </h1>
+                <div class="w-full h-[2px] bg-gradient-to-r from-red-600 to-transparent"></div>
+            </div>
+            <div class="relative group">
+                <div class="overflow-hidden rounded-3xl p-4">
+                    <div
+                        class="slider flex transition-transform duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] gap-4 md:gap-6 flex-wrap md:flex-nowrap">
+
+                        <div
+                            class="movie-card shine-effect shrink-0 w-full sm:w-[calc(50%-8px)] md:w-[calc(50%-12px)] lg:w-[calc(25%-18px)] aspect-2/3 relative rounded-2xl overflow-hidden group/card bg-gray-900 border border-white/5 shadow-2xl transition-all duration-500 hover:border-red-600/50">
+                            <img src="/img/series/a1.jpg" alt="outside the wire"
+                                class="w-full h-full object-cover transition-transform duration-1000 group-hover/card:scale-110 group-hover/card:blur-[2px]">
+
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent opacity-0 group-hover/card:opacity-100 transition-all duration-500 flex flex-col justify-end p-4 md:p-6">
+                                <div class="title-anim opacity-0 mb-2">
+                                    <span class="text-red-600 text-[10px] font-bold uppercase tracking-widest">A James
+                                        Cameron Film</span>
+                                    <h3 class="text-white text-lg md:text-2xl font-black uppercase italic leading-none">
+                                        Outside the wire
+                                    </h3>
+                                </div>
+                                <div class="genre-anim opacity-0 mb-2 md:mb-4 text-xs font-medium text-gray-400">
+                                    Action • Adventure • Sci-Fi • 2h 17m
+                                </div>
+                                <div class="desc-anim opacity-0 mb-4 md:mb-6 hidden md:block">
+                                    <p class="text-gray-400 text-xs leading-relaxed line-clamp-2">Jake Sully face new
+                                        threats from the fiery Ash People on Pandora.</p>
+                                </div>
+
+                                <div class="space-y-2 md:space-y-3">
+                                    <button
+                                        class="btn-anim-1 opacity-0 w-full flex items-center justify-center gap-2 bg-red-600 hover:bg-red-500 text-white py-2 md:py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest transition-all duration-300 active:scale-95 glow-red">
+                                        <svg class="w-3 h-3 md:w-4 md:h-4" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M8 5v14l11-7z" />
+                                        </svg>
+                                        Watch Later
+                                    </button>
+                                    <button
+                                        class="btn-anim-2 opacity-0 w-full flex items-center justify-center gap-2 bg-white/10 hover:bg-white text-white hover:text-black border border-white/20 py-2 md:py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest transition-all duration-300 backdrop-blur-md">
+                                        🎟️ Book Tickets
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div
+                            class="movie-card shine-effect shrink-0 w-full sm:w-[calc(50%-8px)] md:w-[calc(50%-12px)] lg:w-[calc(25%-18px)] aspect-2/3 relative rounded-2xl overflow-hidden group/card bg-gray-900 border border-white/5 shadow-2xl transition-all duration-500 hover:border-red-600/50">
+                            <img src="/img/series/a2.jpg" alt="house of cards"
+                                class="w-full h-full object-cover transition-transform duration-1000 group-hover/card:scale-110 group-hover/card:blur-[2px]">
+
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent opacity-0 group-hover/card:opacity-100 transition-all duration-500 flex flex-col justify-end p-4 md:p-6">
+                                <div class="title-anim opacity-0 mb-2">
+                                    <span class="text-red-600 text-[10px] font-bold uppercase tracking-widest">
+                                        A Drama Thriller Series
+                                    </span>
+                                    <h3 class="text-white text-lg md:text-2xl font-black uppercase italic leading-none">
+                                         house of cards
+                                    </h3>
+                                </div>
+                                <div class="genre-anim opacity-0 mb-2 md:mb-4 text-xs font-medium text-gray-400">
+                                    Action | Adventure | Sci-Fi • 1h 12m
+                                </div>
+                                <div class="desc-anim opacity-0 mb-4 md:mb-6 hidden md:block">
+                                    <p class="text-gray-400 text-xs leading-relaxed line-clamp-2">
+                                        Frank Underwood's ruthless rise to power in the political arena.
+                                    </p>
+                                </div>
+
+                                <div class="space-y-2 md:space-y-3">
+                                    <button
+                                        class="btn-anim-1 opacity-0 w-full flex items-center justify-center gap-2 bg-red-600 hover:bg-red-500 text-white py-2 md:py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest transition-all duration-300 active:scale-95 glow-red">
+                                        <svg class="w-3 h-3 md:w-4 md:h-4" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M8 5v14l11-7z" />
+                                        </svg>
+                                        Watch Trailer
+                                    </button>
+                                    <button
+                                        class="btn-anim-2 opacity-0 w-full flex items-center justify-center gap-2 bg-white/10 hover:bg-white text-white hover:text-black border border-white/20 py-2 md:py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest transition-all duration-300 backdrop-blur-md">
+                                        🎟️ Book Tickets
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+
+
+                        <div
+                            class="movie-card shine-effect shrink-0 w-full sm:w-[calc(50%-8px)] md:w-[calc(50%-12px)] lg:w-[calc(25%-18px)] aspect-2/3 relative rounded-2xl overflow-hidden group/card bg-gray-900 border border-white/5 shadow-2xl transition-all duration-500 hover:border-red-600/50">
+                            <img src="/img/series/a3.jpg" alt="better call saul"
+                                class="w-full h-full object-cover transition-transform duration-1000 group-hover/card:scale-110 group-hover/card:blur-[2px]">
+
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent opacity-0 group-hover/card:opacity-100 transition-all duration-500 flex flex-col justify-end p-4 md:p-6">
+                                <div class="title-anim opacity-0 mb-2">
+                                    <span class="text-red-600 text-[10px] font-bold uppercase tracking-widest">   A Crime Drama Series
+                                         </span>
+                                    <h3 class="text-white text-lg md:text-2xl font-black uppercase italic leading-none">
+                                         Better call saul
+                                    </h3>
+                                </div>
+                                <div class="genre-anim opacity-0 mb-2 md:mb-4 text-xs font-medium text-gray-400">
+                                    Action | Adventure | Sci-Fi • 1h 53m
+                                </div>
+                                <div class="desc-anim opacity-0 mb-4 md:mb-6 hidden md:block">
+                                    <p class="text-gray-400 text-xs leading-relaxed line-clamp-2">The transformation of Jimmy McGill into the morally challenged lawyer Saul Goodman.</p>
+                                </div>
+
+                                <div class="space-y-2 md:space-y-3">
+                                    <button
+                                        class="btn-anim-1 opacity-0 w-full flex items-center justify-center gap-2 bg-red-600 hover:bg-red-500 text-white py-2 md:py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest transition-all duration-300 active:scale-95 glow-red">
+                                        <svg class="w-3 h-3 md:w-4 md:h-4" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M8 5v14l11-7z" />
+                                        </svg>
+                                        Watch Trailer
+                                    </button>
+                                    <button
+                                        class="btn-anim-2 opacity-0 w-full flex items-center justify-center gap-2 bg-white/10 hover:bg-white text-white hover:text-black border border-white/20 py-2 md:py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest transition-all duration-300 backdrop-blur-md">
+                                        🎟️ Book Tickets
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div
+                            class="movie-card shine-effect flex-shrink-0 w-full sm:w-[calc(50%-8px)] md:w-[calc(50%-12px)] lg:w-[calc(25%-18px)] aspect-[2/3] relative rounded-2xl overflow-hidden group/card bg-gray-900 border border-white/5 shadow-2xl transition-all duration-500 hover:border-red-600/50">
+                            <img src="/img/series/a4.jpg" alt="the mandalorian"
+                                class="w-full h-full object-cover transition-transform duration-1000 group-hover/card:scale-110 group-hover/card:blur-[2px]">
+
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent opacity-0 group-hover/card:opacity-100 transition-all duration-500 flex flex-col justify-end p-4 md:p-6">
+                                <div class="title-anim opacity-0 mb-2">
+                                    <span class="text-red-600 text-[10px] font-bold uppercase tracking-widest">
+                                        A Sci-Fi Adventure Series
+                                    </span>
+                                    <h3 class="text-white text-lg md:text-2xl font-black uppercase italic leading-none">
+                                       The Mandalorian  
+                                    </h3>
+                                </div>
+                                <div class="genre-anim opacity-0 mb-2 md:mb-4 text-xs font-medium text-gray-400">
+                                    Action | Adventure | Romance • 1h 23m
+                                </div>
+                                <div class="desc-anim opacity-0 mb-4 md:mb-6 hidden md:block">
+                                    <p class="text-gray-400 text-xs leading-relaxed line-clamp-2"> </p>
+                                </div>
+
+                                <div class="space-y-2 md:space-y-3">
+                                    <button
+                                        class="btn-anim-1 opacity-0 w-full flex items-center justify-center gap-2 bg-red-600 hover:bg-red-500 text-white py-2 md:py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest transition-all duration-300 active:scale-95 glow-red">
+                                        <svg class="w-3 h-3 md:w-4 md:h-4" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M8 5v14l11-7z" />
+                                        </svg>
+                                        Watch Trailer
+                                    </button>
+                                    <button
+                                        class="btn-anim-2 opacity-0 w-full flex items-center justify-center gap-2 bg-white/10 hover:bg-white text-white hover:text-black border border-white/20 py-2 md:py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest transition-all duration-300 backdrop-blur-md">
+                                        🎟️ Book Tickets
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </section>
+    <!-- series Movies Section -->
+    <section class="">
+        <section class="max-w-400 mx-auto  px-4">
+            <div class="relative group">
+                <div class="overflow-hidden rounded-3xl p-4">
+                    <div
+                        class="slider flex transition-transform duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] gap-4 md:gap-6 flex-wrap md:flex-nowrap">
+                        <div
+                            class="movie-card shine-effect shrink-0 w-full sm:w-[calc(50%-8px)] md:w-[calc(50%-12px)] lg:w-[calc(25%-18px)] aspect-2/3 relative rounded-2xl overflow-hidden group/card bg-gray-900 border border-white/5 shadow-2xl transition-all duration-500 hover:border-red-600/50">
+                            <img src="/img/series/a5.jpg" alt="succsion"
+                                class="w-full h-full object-cover transition-transform duration-1000 group-hover/card:scale-110 group-hover/card:blur-[2px]">
+
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent opacity-0 group-hover/card:opacity-100 transition-all duration-500 flex flex-col justify-end p-4 md:p-6">
+                                <div class="title-anim opacity-0 mb-2">
+                                    <span class="text-red-600 text-[10px] font-bold uppercase tracking-widest">
+                                        A Sci-Fi Adventure Series
+                                    </span>
+                                    <h3 class="text-white text-lg md:text-2xl font-black uppercase italic leading-none">
+                                         Succsion
+                                    </h3>
+                                </div>
+                                <div class="genre-anim opacity-0 mb-2 md:mb-4 text-xs font-medium text-gray-400">
+                                    Action • Adventure • Sci-Fi • 1h 27m
+                                </div>
+                                <div class="desc-anim opacity-0 mb-4 md:mb-6 hidden md:block">
+                                    <p class="text-gray-400 text-xs leading-relaxed line-clamp-2">
+                                        A drama series that follows the power struggles within a wealthy family-owned media empire.
+                                    </p>
+                                </div>
+
+                                <div class="space-y-2 md:space-y-3">
+                                    <button
+                                        class="btn-anim-1 opacity-0 w-full flex items-center justify-center gap-2 bg-red-600 hover:bg-red-500 text-white py-2 md:py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest transition-all duration-300 active:scale-95 glow-red">
+                                        <svg class="w-3 h-3 md:w-4 md:h-4" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M8 5v14l11-7z" />
+                                        </svg>
+                                        Watch Trailer
+                                    </button>
+                                    <button
+                                        class="btn-anim-2 opacity-0 w-full flex items-center justify-center gap-2 bg-white/10 hover:bg-white text-white hover:text-black border border-white/20 py-2 md:py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest transition-all duration-300 backdrop-blur-md">
+                                        🎟️ Book Tickets
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div
+                            class="movie-card shine-effect shrink-0 w-full sm:w-[calc(50%-8px)] md:w-[calc(50%-12px)] lg:w-[calc(25%-18px)] aspect-2/3 relative rounded-2xl overflow-hidden group/card bg-gray-900 border border-white/5 shadow-2xl transition-all duration-500 hover:border-red-600/50">
+                            <img src="/img/series/a6.jpg" alt="fear the walking dead"
+                                class="w-full h-full object-cover transition-transform duration-1000 group-hover/card:scale-110 group-hover/card:blur-[2px]">
+
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent opacity-0 group-hover/card:opacity-100 transition-all duration-500 flex flex-col justify-end p-4 md:p-6">
+                                <div class="title-anim opacity-0 mb-2">
+                                    <span class="text-red-600 text-[10px] font-bold uppercase tracking-widest">
+                                         
+                                    </span>
+                                    <h3 class="text-white text-lg md:text-2xl font-black uppercase italic leading-none">
+                                        fear the walking dead
+                                    </h3>
+                                </div>
+                                <div class="genre-anim opacity-0 mb-2 md:mb-4 text-xs font-medium text-gray-400">
+                                    Action | Adventure | Sci-Fi • 2h 2m
+                                </div>
+                                <div class="desc-anim opacity-0 mb-4 md:mb-6 hidden md:block">
+                                    <p class="text-gray-400 text-xs leading-relaxed line-clamp-2">
+                                        The latest entry in the Jurassic franchise, featuring a new story set in the world of dinosaurs.
+                                    </p>
+                                </div>
+
+                                <div class="space-y-2 md:space-y-3">
+                                    <button
+                                        class="btn-anim-1 opacity-0 w-full flex items-center justify-center gap-2 bg-red-600 hover:bg-red-500 text-white py-2 md:py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest transition-all duration-300 active:scale-95 glow-red">
+                                        <svg class="w-3 h-3 md:w-4 md:h-4" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M8 5v14l11-7z" />
+                                        </svg>
+                                        Watch Trailer
+                                    </button>
+                                    <button
+                                        class="btn-anim-2 opacity-0 w-full flex items-center justify-center gap-2 bg-white/10 hover:bg-white text-white hover:text-black border border-white/20 py-2 md:py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest transition-all duration-300 backdrop-blur-md">
+                                        🎟️ Book Tickets
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+
+
+                        <div
+                            class="movie-card shine-effect shrink-0 w-full sm:w-[calc(50%-8px)] md:w-[calc(50%-12px)] lg:w-[calc(25%-18px)] aspect-2/3 relative rounded-2xl overflow-hidden group/card bg-gray-900 border border-white/5 shadow-2xl transition-all duration-500 hover:border-red-600/50">
+                            <img src="/img/series/a7.jpg" alt="the beach boys"
+                                class="w-full h-full object-cover transition-transform duration-1000 group-hover/card:scale-110 group-hover/card:blur-[2px]">
+
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent opacity-0 group-hover/card:opacity-100 transition-all duration-500 flex flex-col justify-end p-4 md:p-6">
+                                <div class="title-anim opacity-0 mb-2">
+                                    <span class="text-red-600 text-[10px] font-bold uppercase tracking-widest">
+                                        A Musical Drama Series
+                                    </span>
+                                    <h3 class="text-white text-lg md:text-2xl font-black uppercase italic leading-none">
+                                       The Beach boys  
+                                    </h3>
+                                </div>
+                                <div class="genre-anim opacity-0 mb-2 md:mb-4 text-xs font-medium text-gray-400">
+                                    Action | Adventure | Sci-Fi • 2h 23m
+                                </div>
+                                <div class="desc-anim opacity-0 mb-4 md:mb-6 hidden md:block">
+                                    <p class="text-gray-400 text-xs leading-relaxed line-clamp-2">A musical drama series that follows the power struggles within a wealthy family-owned media empire.</p>
+                                </div>
+
+                                <div class="space-y-2 md:space-y-3">
+                                    <button
+                                        class="btn-anim-1 opacity-0 w-full flex items-center justify-center gap-2 bg-red-600 hover:bg-red-500 text-white py-2 md:py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest transition-all duration-300 active:scale-95 glow-red">
+                                        <svg class="w-3 h-3 md:w-4 md:h-4" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M8 5v14l11-7z" />
+                                        </svg>
+                                        Watch Trailer
+                                    </button>
+                                    <button
+                                        class="btn-anim-2 opacity-0 w-full flex items-center justify-center gap-2 bg-white/10 hover:bg-white text-white hover:text-black border border-white/20 py-2 md:py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest transition-all duration-300 backdrop-blur-md">
+                                        🎟️ Book Tickets
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div
+                            class="movie-card shine-effect flex-shrink-0 w-full sm:w-[calc(50%-8px)] md:w-[calc(50%-12px)] lg:w-[calc(25%-18px)] aspect-[2/3] relative rounded-2xl overflow-hidden group/card bg-gray-900 border border-white/5 shadow-2xl transition-all duration-500 hover:border-red-600/50">
+                            <img src="/img/series/a8.jpg" alt="yellow stone"
+                                class="w-full h-full object-cover transition-transform duration-1000 group-hover/card:scale-110 group-hover/card:blur-[2px]">
+
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent opacity-0 group-hover/card:opacity-100 transition-all duration-500 flex flex-col justify-end p-4 md:p-6">
+                                <div class="title-anim opacity-0 mb-2">
+                                    <span class="text-red-600 text-[10px] font-bold uppercase tracking-widest">
+                                        A Drama Western Series
+                                    </span>
+                                    <h3 class="text-white text-lg md:text-2xl font-black uppercase italic leading-none">
+                                         yellow stone
+                                    </h3>
+                                </div>
+                                <div class="genre-anim opacity-0 mb-2 md:mb-4 text-xs font-medium text-gray-400">
+                                    Action | Adventure | Romance • 2h 42m
+                                </div>
+                                <div class="desc-anim opacity-0 mb-4 md:mb-6 hidden md:block">
+                                    <p class="text-gray-400 text-xs leading-relaxed line-clamp-2">
+                                        A drama western series that explores themes of family, power, and survival in the modern American West.
+                                    </p>
+                                </div>
+
+                                <div class="space-y-2 md:space-y-3">
+                                    <button
+                                        class="btn-anim-1 opacity-0 w-full flex items-center justify-center gap-2 bg-red-600 hover:bg-red-500 text-white py-2 md:py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest transition-all duration-300 active:scale-95 glow-red">
+                                        <svg class="w-3 h-3 md:w-4 md:h-4" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M8 5v14l11-7z" />
+                                        </svg>
+                                        Watch Trailer
+                                    </button>
+                                    <button
+                                        class="btn-anim-2 opacity-0 w-full flex items-center justify-center gap-2 bg-white/10 hover:bg-white text-white hover:text-black border border-white/20 py-2 md:py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest transition-all duration-300 backdrop-blur-md">
+                                        🎟️ Book Tickets
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="flex justify-center mt-12 mb-10">
+            <button
+                class="group relative px-8 py-3.5 bg-transparent rounded-full transition-all duration-500 hover:scale-105 active:scale-95">
+
+                <div
+                    class="absolute inset-0 rounded-full bg-red-600/20 blur-lg opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                </div>
+
+                <div class="absolute inset-0 p-[1.5px] rounded-full overflow-hidden">
+                    <div
+                        class="absolute inset-[-500%] bg-[conic-gradient(from_90deg_at_50%_50%,#fff_0%,#EF4444_5%,#000_20%)] group-hover:animate-[spin_3s_linear_infinite] opacity-40 group-hover:opacity-100 transition-opacity duration-500">
+                    </div>
+                    <div class="absolute inset-[1.5px] bg-[#0a0a0a] rounded-full"></div>
+                </div>
+
+                <div class="relative flex items-center gap-3">
+                    <div class="flex items-center justify-center">
+                        <span class="absolute h-2 w-2 rounded-full bg-red-500/40 animate-ping"></span>
+                        <span class="relative h-1.5 w-1.5 rounded-full bg-red-600"></span>
+                    </div>
+
+                    <span
+                        class="text-white text-[10px] font-bold uppercase tracking-[0.3em] transition-all duration-500 group-hover:text-red-500">
+                        Explore All
+                    </span>
+
+                    <div
+                        class="relative flex items-center justify-center w-6 h-6 rounded-full border border-white/10 bg-white/5 transition-all duration-500 group-hover:border-red-600/30">
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                            class="w-3 h-3 text-gray-400 group-hover:text-white transition-transform duration-500 group-hover:translate-y-0.5"
+                            fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </div>
+                </div>
+            </button>
+        </div>
+    </section>
+    <!-- Comming Soon Movies Section -->
+    <section class="mt-8 md:mt-27">
+        <section class="max-w-400 mx-auto pt-8 md:pt-16   px-4">
+
+            <div class="mb-8 mt-8">
+                <p class="text-red-600 text-sm font-bold tracking-widest mb-2">TRENDING NOW</p>
+                <h1 class="text-4xl md:text-6xl font-bold mb-4">
+                    Coming<span class="text-gray-500 italic font-light"> SOON</span>
+                </h1>
+                <div class="w-full h-[2px] bg-gradient-to-r from-red-600 to-transparent"></div>
+            </div>
+            <div class="relative group">
+                <div class="overflow-hidden rounded-3xl p-4">
+                    <div
+                        class="slider flex transition-transform duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] gap-4 md:gap-6 flex-wrap md:flex-nowrap">
+
+                        <div
+                            class="movie-card shine-effect shrink-0 w-full sm:w-[calc(50%-8px)] md:w-[calc(50%-12px)] lg:w-[calc(25%-18px)] aspect-2/3 relative rounded-2xl overflow-hidden group/card bg-gray-900 border border-white/5 shadow-2xl transition-all duration-500 hover:border-red-600/50">
+                            <img src="/img/coming/c1.jpg" alt="avanger end game"
+                                class="w-full h-full object-cover transition-transform duration-1000 group-hover/card:scale-110 group-hover/card:blur-[2px]">
+
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent opacity-0 group-hover/card:opacity-100 transition-all duration-500 flex flex-col justify-end p-4 md:p-6">
+                                <div class="title-anim opacity-0 mb-2">
+                                    <span class="text-red-600 text-[10px] font-bold uppercase tracking-widest">
+                                     A Marvel Studios Film  
+                                    </span>
+                                    <h3 class="text-white text-lg md:text-2xl font-black uppercase italic leading-none">
+                                        Avanger end game
+                                    </h3>
+                                </div>
+                                <div class="genre-anim opacity-0 mb-2 md:mb-4 text-xs font-medium text-gray-400">
+                                    Action • Adventure • Sci-Fi • 3h 17m
+                                </div>
+                                <div class="desc-anim opacity-0 mb-4 md:mb-6 hidden md:block">
+                                    <p class="text-gray-400 text-xs leading-relaxed line-clamp-2">Jake Sully face new
+                                        threats from the fiery Ash People on Pandora.</p>
+                                </div>
+
+                                <div class="space-y-2 md:space-y-3">
+                                    <button
+                                        class="btn-anim-1 opacity-0 w-full flex items-center justify-center gap-2 bg-red-600 hover:bg-red-500 text-white py-2 md:py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest transition-all duration-300 active:scale-95 glow-red">
+                                        <svg class="w-3 h-3 md:w-4 md:h-4" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M8 5v14l11-7z" />
+                                        </svg>
+                                        Watch Trailer
+                                    </button>
+                                    <button
+                                        class="btn-anim-2 opacity-0 w-full flex items-center justify-center gap-2 bg-white/10 hover:bg-white text-white hover:text-black border border-white/20 py-2 md:py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest transition-all duration-300 backdrop-blur-md">
+                                        🎟️ Book Tickets
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div
+                            class="movie-card shine-effect shrink-0 w-full sm:w-[calc(50%-8px)] md:w-[calc(50%-12px)] lg:w-[calc(25%-18px)] aspect-2/3 relative rounded-2xl overflow-hidden group/card bg-gray-900 border border-white/5 shadow-2xl transition-all duration-500 hover:border-red-600/50">
+                            <img src="/img/coming/c2.jpg" alt="scream 7"
+                                class="w-full h-full object-cover transition-transform duration-1000 group-hover/card:scale-110 group-hover/card:blur-[2px]">
+
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent opacity-0 group-hover/card:opacity-100 transition-all duration-500 flex flex-col justify-end p-4 md:p-6">
+                                <div class="title-anim opacity-0 mb-2">
+                                    <span class="text-red-600 text-[10px] font-bold uppercase tracking-widest">
+                                        A Jurassic World Film
+                                    </span>
+                                    <h3 class="text-white text-lg md:text-2xl font-black uppercase italic leading-none">
+                                        Scream 7
+                                    </h3>
+                                </div>
+                                <div class="genre-anim opacity-0 mb-2 md:mb-4 text-xs font-medium text-gray-400">
+                                    Action | Adventure | Sci-Fi • 2h 12m
+                                </div>
+                                <div class="desc-anim opacity-0 mb-4 md:mb-6 hidden md:block">
+                                    <p class="text-gray-400 text-xs leading-relaxed line-clamp-2">The latest entry in
+                                        the Jurassic franchise, featuring a new story set in the world of dinosaurs.</p>
+                                </div>
+
+                                <div class="space-y-2 md:space-y-3">
+                                    <button
+                                        class="btn-anim-1 opacity-0 w-full flex items-center justify-center gap-2 bg-red-600 hover:bg-red-500 text-white py-2 md:py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest transition-all duration-300 active:scale-95 glow-red">
+                                        <svg class="w-3 h-3 md:w-4 md:h-4" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M8 5v14l11-7z" />
+                                        </svg>
+                                        Watch Trailer
+                                    </button>
+                                    <button
+                                        class="btn-anim-2 opacity-0 w-full flex items-center justify-center gap-2 bg-white/10 hover:bg-white text-white hover:text-black border border-white/20 py-2 md:py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest transition-all duration-300 backdrop-blur-md">
+                                        🎟️ Book Tickets
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+
+
+                        <div
+                            class="movie-card shine-effect shrink-0 w-full sm:w-[calc(50%-8px)] md:w-[calc(50%-12px)] lg:w-[calc(25%-18px)] aspect-2/3 relative rounded-2xl overflow-hidden group/card bg-gray-900 border border-white/5 shadow-2xl transition-all duration-500 hover:border-red-600/50">
+                            <img src="/img/coming/c3.jpg" alt="hail marry"
+                                class="w-full h-full object-cover transition-transform duration-1000 group-hover/card:scale-110 group-hover/card:blur-[2px]">
+
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent opacity-0 group-hover/card:opacity-100 transition-all duration-500 flex flex-col justify-end p-4 md:p-6">
+                                <div class="title-anim opacity-0 mb-2">
+                                    <span class="text-red-600 text-[10px] font-bold uppercase tracking-widest">
+                                     A Sci-Fi Action Film
+                                    </span>
+                                    <h3 class="text-white text-lg md:text-2xl font-black uppercase italic leading-none">
+                                        Hail marry
+                                    </h3>
+                                </div>
+                                <div class="genre-anim opacity-0 mb-2 md:mb-4 text-xs font-medium text-gray-400">
+                                    Action | Adventure | Sci-Fi • 1h 23m
+                                </div>
+                                <div class="desc-anim opacity-0 mb-4 md:mb-6 hidden md:block">
+                                    <p class="text-gray-400 text-xs leading-relaxed line-clamp-2">pacific rim fight with
+                                        kaiju and protected with Humanity</p>
+                                </div>
+
+                                <div class="space-y-2 md:space-y-3">
+                                    <button
+                                        class="btn-anim-1 opacity-0 w-full flex items-center justify-center gap-2 bg-red-600 hover:bg-red-500 text-white py-2 md:py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest transition-all duration-300 active:scale-95 glow-red">
+                                        <svg class="w-3 h-3 md:w-4 md:h-4" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M8 5v14l11-7z" />
+                                        </svg>
+                                        Watch Trailer
+                                    </button>
+                                    <button
+                                        class="btn-anim-2 opacity-0 w-full flex items-center justify-center gap-2 bg-white/10 hover:bg-white text-white hover:text-black border border-white/20 py-2 md:py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest transition-all duration-300 backdrop-blur-md">
+                                        🎟️ Book Tickets
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div
+                            class="movie-card shine-effect flex-shrink-0 w-full sm:w-[calc(50%-8px)] md:w-[calc(50%-12px)] lg:w-[calc(25%-18px)] aspect-[2/3] relative rounded-2xl overflow-hidden group/card bg-gray-900 border border-white/5 shadow-2xl transition-all duration-500 hover:border-red-600/50">
+                            <img src="/img/coming/c4.jpg" alt="the odyssey"
+                                class="w-full h-full object-cover transition-transform duration-1000 group-hover/card:scale-110 group-hover/card:blur-[2px]">
+
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent opacity-0 group-hover/card:opacity-100 transition-all duration-500 flex flex-col justify-end p-4 md:p-6">
+                                <div class="title-anim opacity-0 mb-2">
+                                    <span class="text-red-600 text-[10px] font-bold uppercase tracking-widest">A James
+                                        Cameron Film</span>
+                                    <h3 class="text-white text-lg md:text-2xl font-black uppercase italic leading-none">
+                                      The Odyssey
+                                    </h3>
+                                </div>
+                                <div class="genre-anim opacity-0 mb-2 md:mb-4 text-xs font-medium text-gray-400">
+                                    Action | Adventure | Romance • 1h 42m
+                                </div>
+                                <div class="desc-anim opacity-0 mb-4 md:mb-6 hidden md:block">
+                                    <p class="text-gray-400 text-xs leading-relaxed line-clamp-2">Jumanji adventure with
+                                        new world and new Expancive Product</p>
+                                </div>
+
+                                <div class="space-y-2 md:space-y-3">
+                                    <button
+                                        class="btn-anim-1 opacity-0 w-full flex items-center justify-center gap-2 bg-red-600 hover:bg-red-500 text-white py-2 md:py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest transition-all duration-300 active:scale-95 glow-red">
+                                        <svg class="w-3 h-3 md:w-4 md:h-4" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M8 5v14l11-7z" />
+                                        </svg>
+                                        Watch Trailer
+                                    </button>
+                                    <button
+                                        class="btn-anim-2 opacity-0 w-full flex items-center justify-center gap-2 bg-white/10 hover:bg-white text-white hover:text-black border border-white/20 py-2 md:py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest transition-all duration-300 backdrop-blur-md">
+                                        🎟️ Book Tickets
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </section>
+    <!-- Comming soon Movies Section -->
+    <section class="">
+        <section class="max-w-400 mx-auto  px-4">
+            <div class="relative group">
+                <div class="overflow-hidden rounded-3xl p-4">
+                    <div
+                        class="slider flex transition-transform duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] gap-4 md:gap-6 flex-wrap md:flex-nowrap">
+                        <div
+                            class="movie-card shine-effect shrink-0 w-full sm:w-[calc(50%-8px)] md:w-[calc(50%-12px)] lg:w-[calc(25%-18px)] aspect-2/3 relative rounded-2xl overflow-hidden group/card bg-gray-900 border border-white/5 shadow-2xl transition-all duration-500 hover:border-red-600/50">
+                            <img src="/img/coming/c5.jpg" alt="Toy story 5"
+                                class="w-full h-full object-cover transition-transform duration-1000 group-hover/card:scale-110 group-hover/card:blur-[2px]">
+
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent opacity-0 group-hover/card:opacity-100 transition-all duration-500 flex flex-col justify-end p-4 md:p-6">
+                                <div class="title-anim opacity-0 mb-2">
+                                    <span class="text-red-600 text-[10px] font-bold uppercase tracking-widest">A James
+                                        Cameron Film</span>
+                                    <h3 class="text-white text-lg md:text-2xl font-black uppercase italic leading-none">
+                                       Toy story 5
+                                    </h3>
+                                </div>
+                                <div class="genre-anim opacity-0 mb-2 md:mb-4 text-xs font-medium text-gray-400">
+                                    Action • Adventure • Sci-Fi • 2h 17m
+                                </div>
+                                <div class="desc-anim opacity-0 mb-4 md:mb-6 hidden md:block">
+                                    <p class="text-gray-400 text-xs leading-relaxed line-clamp-2">Jake Sully face new
+                                        threats from the fiery Ash People on Pandora.</p>
+                                </div>
+
+                                <div class="space-y-2 md:space-y-3">
+                                    <button
+                                        class="btn-anim-1 opacity-0 w-full flex items-center justify-center gap-2 bg-red-600 hover:bg-red-500 text-white py-2 md:py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest transition-all duration-300 active:scale-95 glow-red">
+                                        <svg class="w-3 h-3 md:w-4 md:h-4" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M8 5v14l11-7z" />
+                                        </svg>
+                                        Watch Trailer
+                                    </button>
+                                    <button
+                                        class="btn-anim-2 opacity-0 w-full flex items-center justify-center gap-2 bg-white/10 hover:bg-white text-white hover:text-black border border-white/20 py-2 md:py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest transition-all duration-300 backdrop-blur-md">
+                                        🎟️ Book Tickets
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div
+                            class="movie-card shine-effect shrink-0 w-full sm:w-[calc(50%-8px)] md:w-[calc(50%-12px)] lg:w-[calc(25%-18px)] aspect-2/3 relative rounded-2xl overflow-hidden group/card bg-gray-900 border border-white/5 shadow-2xl transition-all duration-500 hover:border-red-600/50">
+                            <img src="/img/coming/c6.jpg" alt="mario glaxy movie"
+                                class="w-full h-full object-cover transition-transform duration-1000 group-hover/card:scale-110 group-hover/card:blur-[2px]">
+
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent opacity-0 group-hover/card:opacity-100 transition-all duration-500 flex flex-col justify-end p-4 md:p-6">
+                                <div class="title-anim opacity-0 mb-2">
+                                    <span class="text-red-600 text-[10px] font-bold uppercase tracking-widest">
+                                         Mario Film
+                                    </span>
+                                    <h3 class="text-white text-lg md:text-2xl font-black uppercase italic leading-none">
+                                        Mario glaxy movie
+                                    </h3>
+                                </div>
+                                <div class="genre-anim opacity-0 mb-2 md:mb-4 text-xs font-medium text-gray-400">
+                                    Action | Adventure | Sci-Fi • 2h 15m
+                                </div>
+                                <div class="desc-anim opacity-0 mb-4 md:mb-6 hidden md:block">
+                                    <p class="text-gray-400 text-xs leading-relaxed line-clamp-2">The latest entry in
+                                        the Jurassic franchise, featuring a new story set in the world of dinosaurs.</p>
+                                </div>
+
+                                <div class="space-y-2 md:space-y-3">
+                                    <button
+                                        class="btn-anim-1 opacity-0 w-full flex items-center justify-center gap-2 bg-red-600 hover:bg-red-500 text-white py-2 md:py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest transition-all duration-300 active:scale-95 glow-red">
+                                        <svg class="w-3 h-3 md:w-4 md:h-4" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M8 5v14l11-7z" />
+                                        </svg>
+                                        Watch Trailer
+                                    </button>
+                                    <button
+                                        class="btn-anim-2 opacity-0 w-full flex items-center justify-center gap-2 bg-white/10 hover:bg-white text-white hover:text-black border border-white/20 py-2 md:py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest transition-all duration-300 backdrop-blur-md">
+                                        🎟️ Book Tickets
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+
+
+                        <div
+                            class="movie-card shine-effect shrink-0 w-full sm:w-[calc(50%-8px)] md:w-[calc(50%-12px)] lg:w-[calc(25%-18px)] aspect-2/3 relative rounded-2xl overflow-hidden group/card bg-gray-900 border border-white/5 shadow-2xl transition-all duration-500 hover:border-red-600/50">
+                            <img src="/img/coming/c7.jpg" alt="moana 2"
+                                class="w-full h-full object-cover transition-transform duration-1000 group-hover/card:scale-110 group-hover/card:blur-[2px]">
+
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent opacity-0 group-hover/card:opacity-100 transition-all duration-500 flex flex-col justify-end p-4 md:p-6">
+                                <div class="title-anim opacity-0 mb-2">
+                                    <span class="text-red-600 text-[10px] font-bold uppercase tracking-widest">
+                                     A Disney Film  
+                                    </span>
+                                    <h3 class="text-white text-lg md:text-2xl font-black uppercase italic leading-none">
+                                       Moana 
+                                    </h3>
+                                </div>
+                                <div class="genre-anim opacity-0 mb-2 md:mb-4 text-xs font-medium text-gray-400">
+                                    Action | Adventure | Sci-Fi • 1h 27m
+                                </div>
+                                <div class="desc-anim opacity-0 mb-4 md:mb-6 hidden md:block">
+                                    <p class="text-gray-400 text-xs leading-relaxed line-clamp-2">pacific rim fight with
+                                        kaiju and protected with Humanity</p>
+                                </div>
+
+                                <div class="space-y-2 md:space-y-3">
+                                    <button
+                                        class="btn-anim-1 opacity-0 w-full flex items-center justify-center gap-2 bg-red-600 hover:bg-red-500 text-white py-2 md:py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest transition-all duration-300 active:scale-95 glow-red">
+                                        <svg class="w-3 h-3 md:w-4 md:h-4" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M8 5v14l11-7z" />
+                                        </svg>
+                                        Watch Trailer
+                                    </button>
+                                    <button
+                                        class="btn-anim-2 opacity-0 w-full flex items-center justify-center gap-2 bg-white/10 hover:bg-white text-white hover:text-black border border-white/20 py-2 md:py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest transition-all duration-300 backdrop-blur-md">
+                                        🎟️ Book Tickets
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div
+                            class="movie-card shine-effect flex-shrink-0 w-full sm:w-[calc(50%-8px)] md:w-[calc(50%-12px)] lg:w-[calc(25%-18px)] aspect-[2/3] relative rounded-2xl overflow-hidden group/card bg-gray-900 border border-white/5 shadow-2xl transition-all duration-500 hover:border-red-600/50">
+                            <img src="/img/coming/c8.jpg" alt="zootopia 2"
+                                class="w-full h-full object-cover transition-transform duration-1000 group-hover/card:scale-110 group-hover/card:blur-[2px]">
+
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent opacity-0 group-hover/card:opacity-100 transition-all duration-500 flex flex-col justify-end p-4 md:p-6">
+                                <div class="title-anim opacity-0 mb-2">
+                                    <span class="text-red-600 text-[10px] font-bold uppercase tracking-widest"> 
+                                     A Disney Film  
+                                    </span>
+                                    <h3 class="text-white text-lg md:text-2xl font-black uppercase italic leading-none">
+                                        zootopia 2
+                                    </h3>
+                                </div>
+                                <div class="genre-anim opacity-0 mb-2 md:mb-4 text-xs font-medium text-gray-400">
+                                    Action | Adventure | Romance • 2h 42m
+                                </div>
+                                <div class="desc-anim opacity-0 mb-4 md:mb-6 hidden md:block">
+                                    <p class="text-gray-400 text-xs leading-relaxed line-clamp-2">Jumanji adventure with
+                                        new world and new Expancive Product</p>
+                                </div>
+
+                                <div class="space-y-2 md:space-y-3">
+                                    <button
+                                        class="btn-anim-1 opacity-0 w-full flex items-center justify-center gap-2 bg-red-600 hover:bg-red-500 text-white py-2 md:py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest transition-all duration-300 active:scale-95 glow-red">
+                                        <svg class="w-3 h-3 md:w-4 md:h-4" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M8 5v14l11-7z" />
+                                        </svg>
+                                        Watch Trailer
+                                    </button>
+                                    <button
+                                        class="btn-anim-2 opacity-0 w-full flex items-center justify-center gap-2 bg-white/10 hover:bg-white text-white hover:text-black border border-white/20 py-2 md:py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest transition-all duration-300 backdrop-blur-md">
+                                        🎟️ Book Tickets
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="flex justify-center mt-12 mb-10">
+            <button
+                class="group relative px-8 py-3.5 bg-transparent rounded-full transition-all duration-500 hover:scale-105 active:scale-95">
+
+                <div
+                    class="absolute inset-0 rounded-full bg-red-600/20 blur-lg opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                </div>
+
+                <div class="absolute inset-0 p-[1.5px] rounded-full overflow-hidden">
+                    <div
+                        class="absolute inset-[-500%] bg-[conic-gradient(from_90deg_at_50%_50%,#fff_0%,#EF4444_5%,#000_20%)] group-hover:animate-[spin_3s_linear_infinite] opacity-40 group-hover:opacity-100 transition-opacity duration-500">
+                    </div>
+                    <div class="absolute inset-[1.5px] bg-[#0a0a0a] rounded-full"></div>
+                </div>
+
+                <div class="relative flex items-center gap-3">
+                    <div class="flex items-center justify-center">
+                        <span class="absolute h-2 w-2 rounded-full bg-red-500/40 animate-ping"></span>
+                        <span class="relative h-1.5 w-1.5 rounded-full bg-red-600"></span>
+                    </div>
+
+                    <span
+                        class="text-white text-[10px] font-bold uppercase tracking-[0.3em] transition-all duration-500 group-hover:text-red-500">
+                        Explore All
+                    </span>
+
+                    <div
+                        class="relative flex items-center justify-center w-6 h-6 rounded-full border border-white/10 bg-white/5 transition-all duration-500 group-hover:border-red-600/30">
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                            class="w-3 h-3 text-gray-400 group-hover:text-white transition-transform duration-500 group-hover:translate-y-0.5"
+                            fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </div>
+                </div>
+            </button>
+        </div>
+    </section>
+    <!-- Slider -->
+    <section class="py-16 mt-32 bg-transparent relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-8 mb-10">
+            <div class="flex items-center justify-center text-center gap-3">
+                <div class="w-1.5 h-6 bg-red-600 rounded-full shadow-[0_0_15px_#dc2626]"></div>
+                <h2 class="text-white text-4xl   tracking-[0.4em] font-black opacity-90"> <span class="text-white"><span
+                            class="text-red-500 text-5xl">Q</span>uick</span><span class="text-white">Show</span>
+                    Catagerious
+                </h2>
+            </div>
+        </div>
+
+        <div class="relative flex overflow-hidden group">
+            <div id="logo-track" class="flex items-center gap-12 py-4 animate-infinite-scroll group-hover:paused">
+            </div>
+
+            <div id="logo-track-duplicate"
+                class="flex items-center gap-12 py-4 animate-infinite-scroll group-hover:paused" aria-hidden="true">
+            </div>
+        </div>
+    </section>
+    <!-- Video Player Section -->
+    <div class="flex flex-col items-center justify-center min-h-screen px-4 md:px-0">
+        <div class="w-full max-w-4xl px-2 md:px-4 py-2 flex justify-between items-center">
+            <div class="text-xs md:text-sm font-bold">Marvel Television's Ironheart | Official Trailer | Disney+</div>
+            <div class="flex items-center space-x-2 md:space-x-4">
+                <div class="text-xs md:text-sm">Watch Later</div>
+                <div class="text-xs md:text-sm">Share</div>
+                <div class="text-xs md:text-sm">&rarr;</div>
+            </div>
+        </div>
+        <div id="player"
+            class="relative w-full max-w-4xl aspect-video bg-gradient-to-b from-black to-orange-900 overflow-hidden rounded-lg shadow-2xl">
+            <div class="absolute inset-0 bg-cover bg-center"
+                style="background-image: url('https://img.youtube.com/vi/KnWzz0n60pE/maxresdefault.jpg');"></div>
+            <div id="play-button" class="absolute inset-0 flex items-center justify-center cursor-pointer">
+                <div
+                    class="w-16 h-16 md:w-24 md:h-24 bg-gradient-to-br from-red-600 to-red-800 rounded-full flex items-center justify-center opacity-90 hover:opacity-100 hover:scale-105 transition-all duration-300 shadow-xl hover:shadow-2xl hover:shadow-red-500/50">
+                    <div
+                        class="w-0 h-0 border-t-8 border-b-8 border-l-12 md:border-t-10 md:border-b-10 md:border-l-16 border-transparent border-l-white ml-2">
+                    </div>
+                </div>
+            </div>
+            <div
+                class="absolute bottom-4 right-4 bg-white text-black px-3 py-1 md:px-4 md:py-2 rounded-full text-xs md:text-sm font-bold flex items-center">
+                YouTube</div>
+        </div>
+        <div class="flex gap-1">
+            <div class="w-full max-w-4xl px-2 md:px-4 py-4 flex justify-center space-x-2 md:space-x-4 overflow-x-auto">
+                <div class="flex-shrink-0 w-28 md:w-40 aspect-video rounded-lg shadow-md flex items-center justify-center relative overflow-hidden"
+                    style="background-image: url('https://i.ytimg.com/vi/z4gGf0dtfIc/hqdefault.jpg'); background-size: cover; background-position: center;">
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div
+                            class="w-6 h-6 md:w-8 md:h-8 bg-red-600 rounded-full flex items-center justify-center opacity-80 hover:scale-110 transition-transform">
+                            <div
+                                class="w-0 h-0 border-t-3 border-b-3 border-l-4 md:border-t-4 md:border-b-4 md:border-l-6 border-transparent border-l-white ml-1">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-1 left-1 text-xs font-bold">Ironheart</div>
+                </div>
+            </div>
+            <div class="w-full max-w-4xl px-2 md:px-4 py-4 flex justify-center space-x-2 md:space-x-4 overflow-x-auto">
+                <div class="flex-shrink-0 w-28 md:w-40 aspect-video rounded-lg shadow-md flex items-center justify-center relative overflow-hidden"
+                    style="background-image: url('https://i.ytimg.com/vi/myH4Fyi4qj0/maxresdefault.jpg'); background-size: cover; background-position: center;">
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div
+                            class="w-6 h-6 md:w-8 md:h-8 bg-red-600 rounded-full flex items-center justify-center opacity-80 hover:scale-110 transition-transform">
+                            <div
+                                class="w-0 h-0 border-t-3 border-b-3 border-l-4 md:border-t-4 md:border-b-4 md:border-l-6 border-transparent border-l-white ml-1">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-1 left-1 text-xs font-bold">Ironheart</div>
+                </div>
+            </div>
+            <div class="w-full max-w-4xl px-2 md:px-4 py-4 flex justify-center space-x-2 md:space-x-4 overflow-x-auto">
+                <div class="flex-shrink-0 w-28 md:w-40 aspect-video rounded-lg shadow-md flex items-center justify-center relative overflow-hidden"
+                    style="background-image: url('https://i.ytimg.com/vi/nBS1nI4xet0/maxresdefault.jpg'); background-size: cover; background-position: center;">
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div
+                            class="w-6 h-6 md:w-8 md:h-8 bg-red-600 rounded-full flex items-center justify-center opacity-80 hover:scale-110 transition-transform">
+                            <div
+                                class="w-0 h-0 border-t-3 border-b-3 border-l-4 md:border-t-4 md:border-b-4 md:border-l-6 border-transparent border-l-white ml-1">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-1 left-1 text-xs font-bold">Ironheart</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <!-- Footer Section -->
+    <footer class="relative bg-[#020202] pt-24 pb-12 px-6 font-sans overflow-hidden">
+
+        <div class="absolute -top-24 -left-24 w-96 h-96 bg-red-600/10 blur-[150px] rounded-full"></div>
+        <div
+            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-[300px] bg-red-900/[0.03] blur-[120px] rounded-full">
+        </div>
+
+        <div class="relative max-w-7xl mx-auto">
+
+            <div
+                class="relative group bg-gradient-to-b from-white/[0.05] to-transparent border border-white/10 rounded-[3rem] p-10 md:p-16 backdrop-blur-xl overflow-hidden">
+
+                <div
+                    class="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-red-500/50 to-transparent">
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 lg:gap-12">
+
+                    <div class="space-y-8">
+                        <div>
+                            <h2
+                                class="text-4xl font-black text-white tracking-tighter transition-transform group-hover:scale-105 duration-500">
+                                <span class="text-red-600">Q</span>S<span class="text-red-600">.</span>
+                            </h2>
+                            <p class="mt-6 text-gray-400 text-sm leading-relaxed font-medium">
+                                We redefine digital boundaries with precision and passion. Your vision, accelerated by
+                                our innovation.
+                            </p>
+                        </div>
+
+                        <div class="flex flex-wrap gap-4">
+                            <a href="#" class="block transition-all hover:-translate-y-1.5 active:scale-95">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg"
+                                    class="h-10 border border-white/5 rounded-lg shadow-2xl shadow-red-900/20">
+                            </a>
+                            <a href="#" class="block transition-all hover:-translate-y-1.5 active:scale-95">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Download_on_the_App_Store_Badge.svg"
+                                    class="h-10 border border-white/5 rounded-lg shadow-2xl shadow-red-900/20">
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="lg:pl-8">
+                        <h4 class="text-xs font-bold text-white uppercase tracking-[0.3em] mb-10 opacity-70">Sitemap
+                        </h4>
+                        <ul class="space-y-5">
+                            <li><a href="#"
+                                    class="group flex items-center text-gray-400 hover:text-white transition-all"><span
+                                        class="w-0 group-hover:w-4 h-[1px] bg-red-600 transition-all mr-0 group-hover:mr-2"></span>Experience</a>
+                            </li>
+                            <li><a href="#"
+                                    class="group flex items-center text-gray-400 hover:text-white transition-all"><span
+                                        class="w-0 group-hover:w-4 h-[1px] bg-red-600 transition-all mr-0 group-hover:mr-2"></span>Showcase</a>
+                            </li>
+                            <li><a href="#"
+                                    class="group flex items-center text-gray-400 hover:text-white transition-all"><span
+                                        class="w-0 group-hover:w-4 h-[1px] bg-red-600 transition-all mr-0 group-hover:mr-2"></span>Inquiry</a>
+                            </li>
+                            <li><a href="#"
+                                    class="group flex items-center text-gray-400 hover:text-white transition-all"><span
+                                        class="w-0 group-hover:w-4 h-[1px] bg-red-600 transition-all mr-0 group-hover:mr-2"></span>Security</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 class="text-xs font-bold text-white uppercase tracking-[0.3em] mb-10 opacity-70">Support
+                        </h4>
+                        <div class="space-y-6">
+                            <div
+                                class="p-4 bg-white/[0.03] border border-white/5 rounded-2xl hover:bg-white/[0.06] transition-all cursor-pointer">
+                                <p class="text-[10px] text-red-500 font-bold uppercase mb-1">Email Us</p>
+                                <p class="text-sm text-white font-medium">hello@quickshow.com</p>
+                            </div>
+                            <div
+                                class="p-4 bg-white/[0.03] border border-white/5 rounded-2xl hover:bg-white/[0.06] transition-all cursor-pointer">
+                                <p class="text-[10px] text-red-500 font-bold uppercase mb-1">Office</p>
+                                <p class="text-sm text-white font-medium">Faisalabad, PK</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="text-xs font-bold text-white uppercase tracking-[0.3em] mb-10 opacity-70">Stay Synced
+                        </h4>
+                        <div class="relative">
+                            <input type="email" placeholder="Join the list"
+                                class="w-full bg-white/[0.05] border border-white/10 rounded-2xl py-5 px-6 text-sm text-white focus:outline-none focus:ring-2 focus:ring-red-600/20 focus:border-red-600/40 transition-all placeholder:text-gray-600">
+                            <button
+                                class="absolute right-3 top-3 bottom-3 px-5 bg-red-600 text-white rounded-xl hover:bg-red-700 hover:shadow-[0_0_20px_rgba(220,38,38,0.3)] transition-all">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="mt-5 text-[11px] text-gray-500 italic">Weekly insights, zero noise.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 px-6 flex flex-col md:flex-row justify-between items-center gap-8">
+                <div class="flex items-center space-x-6 text-[11px] font-bold text-gray-600 uppercase tracking-widest">
+                    <p>© 2025 Ibrahim</p>
+                    <span class="w-1 h-1 bg-gray-800 rounded-full"></span>
+                    <p>Built with Tailwind</p>
+                </div>
+
+                <div class="flex space-x-4">
+                    <a href="#"
+                        class="group relative w-12 h-12 flex items-center justify-center bg-white/5 rounded-2xl border border-white/10 transition-all hover:bg-red-600 hover:-translate-y-2 hover:shadow-[0_10px_20px_rgba(220,38,38,0.2)]">
+                        <svg class="w-5 h-5 text-gray-400 group-hover:text-white transition-colors" fill="currentColor"
+                            viewBox="0 0 24 24">
+                            <path
+                                d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                        </svg>
+                    </a>
+                    <a href="#"
+                        class="group relative w-12 h-12 flex items-center justify-center bg-white/5 rounded-2xl border border-white/10 transition-all hover:bg-red-600 hover:-translate-y-2 hover:shadow-[0_10px_20px_rgba(220,38,38,0.2)]">
+                        <svg class="w-5 h-5 text-gray-400 group-hover:text-white transition-colors" fill="currentColor"
+                            viewBox="0 0 24 24">
+                            <path
+                                d="M12.315 2c2.43 0 2.784.012 3.855.064 1.019.046 1.582.21 1.95.351.488.19.836.417 1.202.783.366.366.593.714.783 1.202.14.368.305.931.351 1.95.051 1.07.063 1.424.063 3.855s-.012 2.784-.064 3.855c-.046 1.019-.21 1.582-.351 1.95-.19.488-.417.836-.783 1.202-.366.366-.714.593-1.202.783-.368.14-.931.305-1.95.351-1.07.051-1.424.063-3.855.063s-2.784-.012-3.855-.064c-1.019-.046-1.582-.21-1.95-.351-.488-.19-.836-.417-1.202-.783-.366-.366-.593-.714-.783-1.202-.14-.368-.305-.931-.351-1.95-.051-1.07-.063-1.424-.063-3.855s.012-2.784.064-3.855c.046-1.019.21-1.582.351-1.95.19-.488.417-.836.783-1.202.366-.366.714-.593 1.202-.783.368-.14.931-.305 1.95-.351 1.07-.051 1.424-.063 3.855-.063zm0-2c-2.482 0-2.784.01-3.756.055-1.027.047-1.729.21-2.344.448-.636.248-1.176.579-1.714 1.117-.538.538-.869 1.078-1.117 1.714-.239.615-.401 1.317-.448 2.344-.045.972-.055 1.274-.055 3.756s.01 2.784.055 3.756c.047 1.027.21 1.729.448 2.344.248.636.579 1.176 1.117 1.714.538.538 1.078.869 1.714 1.117.615.239 1.317.401 2.344.448.972.045 1.274.055 3.756.055s2.784-.01 3.756-.055c1.027-.047 1.729-.21 2.344-.448.636-.248 1.176-.579 1.714-1.117.538-.538.869-1.078 1.117-1.714.239-.615.401-1.317.448-2.344.045-.972.055-1.274.055-3.756s-.01-2.784-.055-3.756c-.047-1.027-.21-1.729-.448-2.344-.248-.636-.579-1.176-1.117-1.714-.538-.538-1.078-.869-1.714-1.117-.615-.239-1.317-.401-2.344-.448-.972-.045-1.274-.055-3.756-.055z" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="main.js"></script>
+    <script>
+        // Load movies data from JSON and render dynamically
+        async function loadAndRenderMovies() {
+            try {
+                const response = await fetch('movies_new.json');
+                const data = await response.json();
+                
+                // Get the slider container
+                const sliders = document.querySelectorAll('.slider');
+                if (!sliders.length) return;
+                
+                const mainSlider = sliders[0]; // First slider for main movies
+                
+                // Render movieCards
+                mainSlider.innerHTML = '';
+                data.movieCards.forEach(movie => {
+                    const card = createMovieCard(movie);
+                    mainSlider.appendChild(card);
+                });
+                
+                // Render trendingSeries
+                const seriesSlider = sliders[1]; // Second slider
+                if (seriesSlider) {
+                    seriesSlider.innerHTML = '';
+                    data.trendingSeries.forEach(series => {
+                        const card = createMovieCard(series);
+                        seriesSlider.appendChild(card);
+                    });
+                }
+                
+                // Render animeSeries for third slider if needed
+                if (sliders.length > 2) {
+                    const thirdSlider = sliders[2];
+                    thirdSlider.innerHTML = '';
+                    data.animeSeries.forEach(anime => {
+                        const card = createMovieCard(anime);
+                        thirdSlider.appendChild(card);
+                    });
+                }
+            } catch (error) {
+                console.error('Error loading movies:', error);
+            }
+        }
+        
+        function createMovieCard(movie) {
+            const div = document.createElement('div');
+            div.className = 'movie-card shine-effect shrink-0 w-full sm:w-[calc(50%-8px)] md:w-[calc(50%-12px)] lg:w-[calc(25%-18px)] aspect-2/3 relative rounded-2xl overflow-hidden group/card bg-gray-900 border border-white/5 shadow-2xl transition-all duration-500 hover:border-red-600/50';
+            
+            const subtitle = movie.subtitle || 'Featured Film';
+            const genre = movie.genre || 'Action • Drama';
+            const description = movie.description || 'An amazing film experience awaits.';
+            
+            div.innerHTML = `
+                <img src="${movie.poster}" alt="${movie.title}"
+                    class="w-full h-full object-cover transition-transform duration-1000 group-hover/card:scale-110 group-hover/card:blur-[2px]">
+                
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent opacity-0 group-hover/card:opacity-100 transition-all duration-500 flex flex-col justify-end p-4 md:p-6">
+                    <div class="title-anim opacity-0 mb-2">
+                        <span class="text-red-600 text-[10px] font-bold uppercase tracking-widest">${subtitle}</span>
+                        <h3 class="text-white text-lg md:text-2xl font-black uppercase italic leading-none">${movie.title}</h3>
+                    </div>
+                    <div class="genre-anim opacity-0 mb-2 md:mb-4 text-xs font-medium text-gray-400">${genre}</div>
+                    <div class="desc-anim opacity-0 mb-4 md:mb-6 hidden md:block">
+                        <p class="text-gray-400 text-xs leading-relaxed line-clamp-2">${description}</p>
+                    </div>
+                    
+                    <div class="space-y-2 md:space-y-3">
+                        <button class="btn-anim-1 opacity-0 w-full flex items-center justify-center gap-2 bg-red-600 hover:bg-red-500 text-white py-2 md:py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest transition-all duration-300 active:scale-95 glow-red">
+                            <svg class="w-3 h-3 md:w-4 md:h-4" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M8 5v14l11-7z" />
+                            </svg>
+                            Watch Trailer
+                        </button>
+                        <button class="btn-anim-2 opacity-0 w-full flex items-center justify-center gap-2 bg-white/10 hover:bg-white text-white hover:text-black border border-white/20 py-2 md:py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest transition-all duration-300 backdrop-blur-md">
+                            🎟️ Book Tickets
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            return div;
+        }
+        
+        // Load on page load
+        document.addEventListener('DOMContentLoaded', loadAndRenderMovies);
+    </script>
+</body>
+
+</html>

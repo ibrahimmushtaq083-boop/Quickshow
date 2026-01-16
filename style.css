@@ -1,0 +1,346 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+
+ 
+
+
+
+
+body {
+    font-family: 'Inter', sans-serif;
+}
+
+.movie-card {
+    transition: all 0.4s ease;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.movie-card img {
+    transition: all 0.5s ease-in-out;
+}
+
+.movie-card:hover img {
+    filter: blur(6px) brightness(0.4);
+    transform: scale(1.05);
+}
+
+.hover-overlay {
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(3px);
+}
+
+.movie-card:hover .hover-overlay {
+    opacity: 1;
+}
+
+.movie-card:hover {
+    border-color: #dc2626;
+    box-shadow: 0 0 30px rgba(220, 38, 38, 0.3);
+}
+
+.carousel-container {
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+}
+
+.carousel-container::-webkit-scrollbar {
+    display: none;
+}
+
+.nav-btn {
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.nav-btn:hover {
+    background: rgba(220, 38, 38, 0.9);
+    box-shadow: 0 0 15px rgba(220, 38, 38, 0.5);
+}
+
+.slide-transition {
+    transition: opacity 0.5s ease-in-out;
+}
+
+@keyframes shine {
+    to {
+        left: 125%;
+    }
+}
+
+.group:hover .animate-shine {
+    animation: shine 0.6s;
+}
+
+.glow-red {
+    box-shadow: 0 0 20px rgba(220, 38, 38, 0.3);
+}
+
+.glow-red:hover {
+    box-shadow: 0 0 30px rgba(220, 38, 38, 0.5);
+}
+
+.movie-card:hover .title-anim {
+    animation: slideUp 0.4s ease-out forwards;
+    animation-delay: 0.1s;
+}
+
+.movie-card:hover .genre-anim {
+    animation: slideUp 0.4s ease-out forwards;
+    animation-delay: 0.2s;
+}
+
+.movie-card:hover .desc-anim {
+    animation: slideUp 0.4s ease-out forwards;
+    animation-delay: 0.3s;
+}
+
+.movie-card:hover .btn-anim-1 {
+    animation: slideUp 0.4s ease-out forwards;
+    animation-delay: 0.4s;
+}
+
+.movie-card:hover .btn-anim-2 {
+    animation: slideUp 0.4s ease-out forwards;
+    animation-delay: 0.5s;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.loading-spinner {
+    border: 3px solid rgba(255, 255, 255, 0.1);
+    border-top: 3px solid #dc2626;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@media (max-width: 768px) {
+
+    .max-w-400,
+    .max-w-380 {
+        max-width: 100%;
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .movie-card {
+        width: 100% !important;
+        height: 280px !important;
+    }
+
+    .carousel-container {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .nav-btn {
+        display: none !important;
+    }
+
+    section {
+        margin-top: 2rem !important;
+        margin-bottom: 2rem !important;
+    }
+
+    .mt-27 {
+        margin-top: 2rem !important;
+    }
+
+    .pt-16 {
+        padding-top: 2rem !important;
+    }
+
+    .pb-24 {
+        padding-bottom: 2rem !important;
+    }
+
+    h1.text-6xl {
+        font-size: 2.5rem !important;
+        line-height: 1.2 !important;
+    }
+
+    h2.text-3xl {
+        font-size: 1.75rem !important;
+    }
+
+    h3.text-4xl {
+        font-size: 1.5rem !important;
+    }
+
+    .px-8,
+    .px-4 {
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+    }
+
+    #prevSlide,
+    #nextSlide {
+        display: none !important;
+    }
+
+    #hero-slider-container {
+        height: 60vh !important;
+    }
+
+    #dots {
+        display: none !important;
+    }
+}
+
+
+
+
+
+
+
+
+
+/* Custom Styles */
+.nav-link {
+    cursor: pointer;
+    text-decoration: none;
+    color: #6b7280;
+    transition: color 0.4s ease;
+}
+
+.nav-link.active {
+    color: white !important;
+}
+
+/* Scroll Change Classes */
+.nav-scrolled {
+    padding-top: 1rem !important;
+    padding-bottom: 1rem !important;
+    background-color: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Animations */
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes laser-swipe {
+    0% { transform: translateX(-100%) skewX(-30deg); }
+    100% { transform: translateX(100%) skewX(-30deg); }
+}
+
+.animate-spin-slow { animation: spin 6s linear infinite; }
+.animate-spin-fast { animation: spin 2s linear infinite; }
+.animate-laser-swipe { animation: laser-swipe 1.2s ease-in-out infinite; }
+
+
+
+
+
+
+
+
+
+
+
+ @layer utilities {
+    .animate-infinite-scroll {
+        /* Speed 30s rakhi hai taake smooth chale */
+        animation: scroll-loop 80s linear infinite;
+    }
+    
+    .paused {
+        animation-play-state: paused;
+    }
+}
+
+@keyframes scroll-loop {
+    from { transform: translateX(0); }
+    /* Gap (12 = 3rem) ko minus kiya hai perfect looping ke liye */
+    to { transform: translateX(calc(-100% - 3rem)); } 
+}
+
+/* Premium Button Styling */
+.universe-card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 24px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.universe-card:hover {
+    background: rgba(220, 38, 38, 0.12);
+    border-color: rgba(220, 38, 38, 0.5);
+    transform: scale(1.05); /* Thora sa pop-out effect */
+}
+
+
+
+
+
+
+
+
+
+
+/* Simple & Smooth Entrance */
+h2 {
+    animation: simpleReveal 1s cubic-bezier(0.2, 1, 0.3, 1);
+}
+
+@keyframes simpleReveal {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+        filter: blur(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+/* Metallic Gradient for 'ALL' */
+.bg-gradient-to-b {
+    display: inline-block;
+}
+
+
+
+
+
+
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+
+
+
+
+
+
+

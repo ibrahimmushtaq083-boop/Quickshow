@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickShow - Movie Slider</title>
+    <link rel="shortcut icon" href="logo.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.css"
+        integrity="sha512-kJlvECunwXftkPwyvHbclArO8wszgBGisiLeuDFwNM8ws+wKIw0sv1os3ClWZOcrEB2eRXULYUsm8OVRGJKwGA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+            --primary: #ff0015;
+            --bg: #030303;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Release Card Hover */
+        .release-card {
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .release-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 0, 21, 0.3);
+            transform: scale(1.02);
+        }
+
+        /* Pulse Animation for Live Indicator */
+        .pulse {
+            animation: pulse-red 2s infinite;
+        }
+
+        @keyframes pulse-red {
+            0% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(255, 0, 21, 0.7);
+            }
+
+            70% {
+                transform: scale(1);
+                box-shadow: 0 0 0 10px rgba(255, 0, 21, 0);
+            }
+
+            100% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(255, 0, 21, 0);
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-transparent text-white overflow-x-hidden">
+    <div class="fixed inset-0 min-h-screen w-full overflow-hidden -z-20">
+        <div class="absolute inset-0 bg-[#0a0505]"></div>
+        <div class="absolute top-10 left-10 w-96 h-96 bg-red-900 rounded-full blur-3xl opacity-50"></div>
+        <div class="absolute bottom-16 right-16 w-120 h-120 bg-red-900 rounded-full blur-3xl opacity-50"></div>
+        <div class="absolute top-32 right-40 w-64 h-64 bg-red-900 rounded-full blur-2xl opacity-40"></div>
+        <div class="absolute bottom-40 left-32 w-80 h-80 bg-red-900 rounded-full blur-2xl opacity-40"></div>
+    </div>
+    <!-- background -->
+    <div class="fixed inset-0 -z-20">
+        <div class="absolute inset-0 bg-[#0a0505]"></div>
+        <div class="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-red-900/10 rounded-full blur-[120px]"></div>
+    </div>
+    <!-- navbar -->
+    <nav id="main-nav"
+        class="fixed top-0 left-0 w-full z-[100] px-8 py-8 transition-all duration-700 pointer-events-none">
+        <div class="max-w-7xl mx-auto flex items-center justify-between pointer-events-auto">
+
+            <div class="flex items-center group cursor-pointer">
+                <div class="relative flex items-center gap-2">
+                    <div
+                        class="w-2 h-8 bg-red-600 rounded-full group-hover:h-10 transition-all duration-500 shadow-[0_0_15px_rgba(220,38,38,0.5)]">
+                    </div>
+                    <span class="text-3xl font-black text-white tracking-tighter italic">
+                        <span class="text-red-600 not-italic">Q</span>uick<span class="text-red-600">S.</span>
+                    </span>
+                </div>
+            </div>
+
+            <div class="hidden md:block relative">
+                <div class="relative  backdrop-blur-3xl border border-white/10 rounded-[30px] p-1.5 shadow-2xl">
+                    <div id="nav-slider"
+                        class="absolute top-1.5 left-1.5 h-[calc(100%-12px)] bg-gradient-to-r from-red-600 to-red-500 rounded-[25px] transition-all duration-[600ms] ease-[cubic-bezier(0.34,1.56,0.64,1)] z-0 shadow-lg shadow-red-600/30">
+                        <div class="absolute top-0 left-0 w-full h-[1px] bg-white/20 rounded-full"></div>
+                    </div>
+                    <ul class="relative z-10 flex items-center list-none m-0 p-0">
+                        <li><a href="index.html"
+                                class="nav-link px-8 py-3.5 text-[11px] font-black uppercase tracking-[0.2em] inline-block">Home</a>
+                        </li>
+                        <li><a href="movies.html"
+                                class="nav-link px-8 py-3.5 text-[11px] font-black uppercase tracking-[0.2em] inline-block">Movies</a>
+                        </li>
+                        <li><a href="theaters.html"
+                                class="nav-link px-8 py-3.5 text-[11px] font-black uppercase tracking-[0.2em] inline-block">Theaters</a>
+                        </li>
+                        <li><a href="releases.html"
+                                class="nav-link px-8 py-3.5 text-[11px] font-black uppercase tracking-[0.2em] inline-block">Releases</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <div class="flex items-center bg-black/40 border border-white/5 rounded-2xl p-1 backdrop-blur-xl">
+                    <div id="search-box" class="flex items-center overflow-hidden transition-all duration-500 w-10">
+                        <button onclick="toggleSearch()"
+                            class="w-10 h-10 flex-shrink-0 flex items-center justify-center text-gray-400 hover:text-white transition-colors">
+                            <i class="ri-search-line text-lg"></i>
+                        </button>
+                        <input type="text" id="search-input" placeholder="Search..."
+                            class="bg-transparent border-none outline-none text-white text-[12px] w-full px-2 opacity-0 transition-opacity">
+                    </div>
+
+                    <div class="w-[1px] h-4 bg-white/10 mx-1"></div>
+                    <a href="watch later.html">
+                        <button title="Watch Later"
+                            class="relative w-10 h-10 flex items-center justify-center text-gray-400 hover:text-red-500 transition-all">
+                            <i class="ri-time-line text-lg"></i>
+                            <span
+                                class="absolute top-2.5 right-2.5 w-1.5 h-1.5 bg-red-600 rounded-full shadow-[0_0_5px_#dc2626]"></span>
+                        </button>
+                    </a>
+                </div>
+                <a href="vip.html">
+                    <button
+                        class="group relative flex items-center gap-2 px-6 py-3.5 rounded-2xl transition-all duration-500 hover:scale-110 active:scale-95 overflow-hidden shadow-[0_0_50px_rgba(251,191,36,0.15)]">
+                        <div
+                            class="absolute inset-0 bg-[conic-gradient(from_0deg,transparent_30%,#fbbf24,transparent_60%,#fbbf24)] animate-spin-slow group-hover:animate-spin-fast">
+                        </div>
+                        <div class="absolute inset-[1.5px] bg-[#080808] rounded-[15px] z-10"></div>
+                        <div class="relative z-20 flex items-center gap-2.5">
+                            <i class="ri-vip-crown-fill text-amber-500 text-base"></i>
+                            <span
+                                class="text-[10px] font-black uppercase tracking-[0.2em] bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-500 bg-clip-text text-transparent">Get
+                                VIP</span>
+                        </div>
+                        <div
+                            class="absolute top-0 -inset-full h-full w-[200%] z-30 block transform -skew-x-[30deg] bg-gradient-to-r from-transparent via-white/30 to-transparent group-hover:animate-laser-swipe">
+                        </div>
+                    </button>
+                </a>
+
+                <a href="login.html">
+                    <button
+                        class="group relative px-7 py-3.5 bg-white rounded-2xl overflow-hidden transition-all duration-500 hover:shadow-[0_0_20px_rgba(255,255,255,0.1)] active:scale-95">
+                        <span
+                            class="relative z-10 text-[10px] font-black uppercase tracking-[0.2em] text-black group-hover:text-white transition-colors duration-500">Login</span>
+                        <div
+                            class="absolute inset-0 bg-red-600 translate-y-full group-hover:translate-y-0 transition-transform duration-500">
+                        </div>
+                    </button>
+                </a>
+            </div>
+        </div>
+    </nav>
+    <!-- main -->
+    <main class="max-w-7xl mx-auto px-6 pt-40 pb-20">
+
+        <div class="relative w-full rounded-[3rem] overflow-hidden mb-20 aspect-[21/9] group">
+            <img src="https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?q=80&w=2070"
+                class="w-full h-full object-cover brightness-50 group-hover:scale-105 transition-transform duration-1000"
+                alt="Featured Release">
+            <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+            <div class="absolute bottom-12 left-12 right-12 flex flex-col md:flex-row items-end justify-between gap-6">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="w-3 h-3 bg-red-600 rounded-full pulse"></span>
+                        <span class="text-red-500 font-black text-[10px] uppercase tracking-[0.4em]">Next Big
+                            Premiere</span>
+                    </div>
+                    <h2 class="text-5xl md:text-7xl font-black italic uppercase tracking-tighter leading-none mb-2">
+                        GLADIATOR <span class="text-red-600">II</span></h2>
+                    <p class="text-gray-400 font-medium max-w-md">The saga continues. Witness the epic return to the
+                        Colosseum this December.</p>
+                </div>
+                <div
+                    class="flex items-center gap-4 bg-black/60 backdrop-blur-xl p-6 rounded-[2rem] border border-white/10">
+                    <div class="text-center">
+                        <span id="days" class="text-3xl font-black block">14</span>
+                        <span class="text-[8px] text-gray-500 uppercase font-black">Days</span>
+                    </div>
+                    <div class="w-[1px] h-8 bg-white/10"></div>
+                    <div class="text-center">
+                        <span id="hours" class="text-3xl font-black block">08</span>
+                        <span class="text-[8px] text-gray-500 uppercase font-black">Hrs</span>
+                    </div>
+                    <div class="w-[1px] h-8 bg-white/10"></div>
+                    <div class="text-center">
+                        <span id="mins" class="text-3xl font-black block">45</span>
+                        <span class="text-[8px] text-gray-500 uppercase font-black">Min</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-4 mb-16 overflow-x-auto pb-4 no-scrollbar">
+            <button
+                class="px-8 py-4 bg-red-600 text-white rounded-2xl text-[10px] font-black uppercase tracking-widest whitespace-nowrap">All
+                Releases</button>
+            <button
+                class="px-8 py-4 bg-white/5 hover:bg-white/10 rounded-2xl text-[10px] font-black uppercase tracking-widest whitespace-nowrap">December</button>
+            <button
+                class="px-8 py-4 bg-white/5 hover:bg-white/10 rounded-2xl text-[10px] font-black uppercase tracking-widest whitespace-nowrap">January
+                2025</button>
+            <button
+                class="px-8 py-4 bg-white/5 hover:bg-white/10 rounded-2xl text-[10px] font-black uppercase tracking-widest whitespace-nowrap">February
+                2025</button>
+        </div>
+
+        <div class="space-y-6">
+            <div class="release-card p-6 md:p-10 rounded-[2.5rem] flex flex-col md:flex-row items-center gap-10">
+                <div class="w-full md:w-32 text-center md:text-left">
+                    <span class="block text-4xl font-black italic text-red-600">22</span>
+                    <span class="text-xs font-bold text-gray-500 uppercase tracking-[0.2em]">Nov 2024</span>
+                </div>
+                <div class="w-full md:w-48 h-64 rounded-3xl overflow-hidden shadow-2xl">
+                    <img src="https://m.media-amazon.com/images/M/MV5BMzU5ZGYzNmQtMTdhYy00OGRiLTg0NmQtYjVjNzliZTg1ZGE4XkEyXkFqcGc@._V1_.jpg"
+                        class="w-full h-full object-cover" alt="Movie">
+                </div>
+                <div class="flex-1">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span
+                            class="px-3 py-1 bg-white/5 rounded-lg text-[8px] font-black uppercase text-gray-400">Action
+                            / Sci-Fi</span>
+                        <span
+                            class="px-3 py-1 bg-white/5 rounded-lg text-[8px] font-black uppercase text-yellow-500">IMAX
+                            Special</span>
+                    </div>
+                    <h3 class="text-4xl font-black italic uppercase tracking-tighter mb-4">Wicked: Part One</h3>
+                    <p class="text-gray-500 text-sm max-w-xl leading-relaxed">After two decades as one of the most
+                        beloved and enduring musicals on the stage, Wicked makes its long-awaited journey to the big
+                        screen.</p>
+                </div>
+                <div class="w-full md:w-auto">
+                    <button
+                        class="w-full md:w-auto px-10 py-5 bg-white text-black rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-red-600 hover:text-white transition-all shadow-xl">
+                        Remind Me
+                    </button>
+                </div>
+            </div>
+
+            <div class="release-card p-6 md:p-10 rounded-[2.5rem] flex flex-col md:flex-row items-center gap-10">
+                <div class="w-full md:w-32 text-center md:text-left">
+                    <span class="block text-4xl font-black italic text-red-600">13</span>
+                    <span class="text-xs font-bold text-gray-500 uppercase tracking-[0.2em]">Dec 2024</span>
+                </div>
+                <div class="w-full md:w-48 h-64 rounded-3xl overflow-hidden shadow-2xl">
+                    <img src="https://gfx.videobuster.de/archive/v/cL99drKH-vJwce68vfQJaAwcz0lMkawsyUyRjA2JTJGaW1hmSUyRmpwZWclMkY2Y65ii2QxY2Zh6DdkMDAyY8zCZLE0YWJlMC5qcGcmcj1opjAw/kraven-the-hunter-poster.jpg"
+                        class="w-full h-full object-cover" alt="Movie">
+                </div>
+                <div class="flex-1">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span
+                            class="px-3 py-1 bg-white/5 rounded-lg text-[8px] font-black uppercase text-gray-400">Animation
+                            / Adventure</span>
+                    </div>
+                    <h3 class="text-4xl font-black italic uppercase tracking-tighter mb-4">Kraven The Hunter</h3>
+                    <p class="text-gray-500 text-sm max-w-xl leading-relaxed">The visceral story of how and why one of
+                        Marvel’s most iconic villains came to be.</p>
+                </div>
+                <div class="w-full md:w-auto">
+                    <button
+                        class="w-full md:w-auto px-10 py-5 bg-white text-black rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-red-600 hover:text-white transition-all shadow-xl">
+                        Remind Me
+                    </button>
+                </div>
+            </div>
+
+            <div class="release-card p-6 md:p-10 rounded-[2.5rem] flex flex-col md:flex-row items-center gap-10 mb-6">
+                <div class="w-full md:w-32 text-center md:text-left">
+                    <span class="block text-4xl font-black italic text-red-600">20</span>
+                    <span class="text-xs font-bold text-gray-500 uppercase tracking-[0.2em]">Dec 2024</span>
+                </div>
+                <div class="w-full md:w-48 h-64 rounded-3xl overflow-hidden shadow-2xl">
+                    <img src="https://th.bing.com/th/id/R.7c5ed6420c557b0c944ead77062b3502?rik=0e5Sp4gCZNFz3g&riu=http%3a%2f%2fwww.impawards.com%2f2024%2fposters%2fmufasa_the_lion_king_ver2.jpg&ehk=0TtzQEm5ZrY45TaYTAcLzmH5VqHu1ddfdUp4CgxjJ0g%3d&risl=&pid=ImgRaw&r=0"
+                        class="w-full h-full object-cover" alt="Mufasa">
+                </div>
+                <div class="flex-1">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span
+                            class="px-3 py-1 bg-white/5 rounded-lg text-[8px] font-black uppercase text-gray-400">Family
+                            / Adventure</span>
+                    </div>
+                    <h3 class="text-4xl font-black italic uppercase tracking-tighter mb-4">Mufasa: Lion King</h3>
+                    <p class="text-gray-500 text-sm max-w-xl leading-relaxed">Exploring the rise of one of the greatest
+                        kings of the Pride Lands, Mufasa, and his complicated relationship with Taka.</p>
+                </div>
+                <div class="w-full md:w-auto">
+                    <button
+                        class="w-full md:w-auto px-10 py-5 bg-white text-black rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-red-600 hover:text-white transition-all shadow-xl">
+                        Remind Me
+                    </button>
+                </div>
+            </div>
+
+            <div class="release-card p-6 md:p-10 rounded-[2.5rem] flex flex-col md:flex-row items-center gap-10 mb-6">
+                <div class="w-full md:w-32 text-center md:text-left">
+                    <span class="block text-4xl font-black italic text-red-600">25</span>
+                    <span class="text-xs font-bold text-gray-500 uppercase tracking-[0.2em]">Dec 2024</span>
+                </div>
+                <div class="w-full md:w-48 h-64 rounded-3xl overflow-hidden shadow-2xl">
+                    <img src="https://tse4.mm.bing.net/th/id/OIP.nUOvk3m3zSMXyvMhXXfOkQAAAA?w=300&h=442&rs=1&pid=ImgDetMain&o=7&rm=3"
+                        class="w-full h-full object-cover" alt="Sonic">
+                </div>
+                <div class="flex-1">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span
+                            class="px-3 py-1 bg-white/5 rounded-lg text-[8px] font-black uppercase text-gray-400">Action
+                            / Sci-Fi</span>
+                    </div>
+                    <h3 class="text-4xl font-black italic uppercase tracking-tighter mb-4">Sonic Hedgehog 3</h3>
+                    <p class="text-gray-500 text-sm max-w-xl leading-relaxed">Sonic, Knuckles, and Tails reunite to face
+                        a powerful new adversary, Shadow the Hedgehog, who has mysterious past origins.</p>
+                </div>
+                <div class="w-full md:w-auto">
+                    <button
+                        class="w-full md:w-auto px-10 py-5 bg-white text-black rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-red-600 hover:text-white transition-all shadow-xl">
+                        Remind Me
+                    </button>
+                </div>
+            </div>
+
+            <div class="release-card p-6 md:p-10 rounded-[2.5rem] flex flex-col md:flex-row items-center gap-10 mb-6">
+                <div class="w-full md:w-32 text-center md:text-left">
+                    <span class="block text-4xl font-black italic text-red-600">14</span>
+                    <span class="text-xs font-bold text-gray-500 uppercase tracking-[0.2em]">Feb 2025</span>
+                </div>
+                <div class="w-full md:w-48 h-64 rounded-3xl overflow-hidden shadow-2xl">
+                    <img src="https://tse4.mm.bing.net/th/id/OIP.LG0ECD8sNc1WIM2xUYxXJQHaK7?rs=1&pid=ImgDetMain&o=7&rm=3"
+                        class="w-full h-full object-cover" alt="Captain America">
+                </div>
+                <div class="flex-1">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span
+                            class="px-3 py-1 bg-white/5 rounded-lg text-[8px] font-black uppercase text-gray-400">Action
+                            / Thriller</span>
+                    </div>
+                    <h3 class="text-4xl font-black italic uppercase tracking-tighter mb-4">Captain America 4</h3>
+                    <p class="text-gray-500 text-sm max-w-xl leading-relaxed">Sam Wilson finds himself in the middle of
+                        an international incident as he takes on the mantle of Captain America in a dangerous new world.
+                    </p>
+                </div>
+                <div class="w-full md:w-auto">
+                    <button
+                        class="w-full md:w-auto px-10 py-5 bg-white text-black rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-red-600 hover:text-white transition-all shadow-xl">
+                        Remind Me
+                    </button>
+                </div>
+            </div>
+
+            <div class="release-card p-6 md:p-10 rounded-[2.5rem] flex flex-col md:flex-row items-center gap-10 mb-6">
+                <div class="w-full md:w-32 text-center md:text-left">
+                    <span class="block text-4xl font-black italic text-red-600">11</span>
+                    <span class="text-xs font-bold text-gray-500 uppercase tracking-[0.2em]">July 2025</span>
+                </div>
+                <div class="w-full md:w-48 h-64 rounded-3xl overflow-hidden shadow-2xl">
+                    <img src="https://static1.srcdn.com/wordpress/wp-content/uploads/2025/05/superman-2025-poster.jpeg"
+                        class="w-full h-full object-cover" alt="Superman">
+                </div>
+                <div class="flex-1">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span
+                            class="px-3 py-1 bg-white/5 rounded-lg text-[8px] font-black uppercase text-gray-400">Action
+                            / Sci-Fi</span>
+                    </div>
+                    <h3 class="text-4xl font-black italic uppercase tracking-tighter mb-4">Superman: Legacy</h3>
+                    <p class="text-gray-500 text-sm max-w-xl leading-relaxed">A new chapter begins as Superman journeys
+                        to reconcile his Kryptonian heritage with his human upbringing in Smallville.</p>
+                </div>
+                <div class="w-full md:w-auto">
+                    <button
+                        class="w-full md:w-auto px-10 py-5 bg-white text-black rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-red-600 hover:text-white transition-all shadow-xl">
+                        Remind Me
+                    </button>
+                </div>
+            </div>
+
+            <div class="release-card p-6 md:p-10 rounded-[2.5rem] flex flex-col md:flex-row items-center gap-10 mb-6">
+                <div class="w-full md:w-32 text-center md:text-left">
+                    <span class="block text-4xl font-black italic text-red-600">23</span>
+                    <span class="text-xs font-bold text-gray-500 uppercase tracking-[0.2em]">May 2025</span>
+                </div>
+                <div class="w-full md:w-48 h-64 rounded-3xl overflow-hidden shadow-2xl">
+                    <img src="https://th.bing.com/th/id/R.ab3a1533cd6bb7923e4a9d43a6c77337?rik=gHuYsMEWPpXdXw&riu=http%3a%2f%2fwww.impawards.com%2f2023%2fposters%2fmission_impossible__dead_reckoning_part_one_xxlg.jpg&ehk=xX%2fV5i0Qdh%2bYxU7cUWxR82SkbT0HJUKZsn%2b9YEzYCdI%3d&risl=&pid=ImgRaw&r=0"
+                        class="w-full h-full object-cover" alt="MI8">
+                </div>
+                <div class="flex-1">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span
+                            class="px-3 py-1 bg-white/5 rounded-lg text-[8px] font-black uppercase text-gray-400">Action
+                            / Adventure</span>
+                    </div>
+                    <h3 class="text-4xl font-black italic uppercase tracking-tighter mb-4">M:I - Dead Reckoning 2</h3>
+                    <p class="text-gray-500 text-sm max-w-xl leading-relaxed">Ethan Hunt and his IMF team face their
+                        most dangerous mission yet, tracking down a terrifying new weapon that threatens humanity.</p>
+                </div>
+                <div class="w-full md:w-auto">
+                    <button
+                        class="w-full md:w-auto px-10 py-5 bg-white text-black rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-red-600 hover:text-white transition-all shadow-xl">
+                        Remind Me
+                    </button>
+                </div>
+            </div>
+
+            <div class="release-card p-6 md:p-10 rounded-[2.5rem] flex flex-col md:flex-row items-center gap-10 mb-6">
+                <div class="w-full md:w-32 text-center md:text-left">
+                    <span class="block text-4xl font-black italic text-red-600">01</span>
+                    <span class="text-xs font-bold text-gray-500 uppercase tracking-[0.2em]">May 2026</span>
+                </div>
+                <div class="w-full md:w-48 h-64 rounded-3xl overflow-hidden shadow-2xl">
+                    <img src="https://tse4.mm.bing.net/th/id/OIP.bXOhilUI-D25aZPA2IboFwHaJQ?rs=1&pid=ImgDetMain&o=7&rm=3"
+                        class="w-full h-full object-cover" alt="Avengers">
+                </div>
+                <div class="flex-1">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span
+                            class="px-3 py-1 bg-white/5 rounded-lg text-[8px] font-black uppercase text-gray-400">Action
+                            / Fantasy</span>
+                    </div>
+                    <h3 class="text-4xl font-black italic uppercase tracking-tighter mb-4">Avengers: Doomsday</h3>
+                    <p class="text-gray-500 text-sm max-w-xl leading-relaxed">The Avengers must assemble once again to
+                        face a cosmic threat that could rewrite the history of the entire multiverse.</p>
+                </div>
+                <div class="w-full md:w-auto">
+                    <button
+                        class="w-full md:w-auto px-10 py-5 bg-white text-black rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-red-600 hover:text-white transition-all shadow-xl">
+                        Remind Me
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="flex justify-center mt-12 mb-10">
+            <button
+                class="group relative px-8 py-3.5 bg-transparent rounded-full transition-all duration-500 hover:scale-105 active:scale-95">
+
+                <div
+                    class="absolute inset-0 rounded-full bg-red-600/20 blur-lg opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                </div>
+
+                <div class="absolute inset-0 p-[1.5px] rounded-full overflow-hidden">
+                    <div
+                        class="absolute inset-[-500%] bg-[conic-gradient(from_90deg_at_50%_50%,#fff_0%,#EF4444_5%,#000_20%)] group-hover:animate-[spin_3s_linear_infinite] opacity-40 group-hover:opacity-100 transition-opacity duration-500">
+                    </div>
+                    <div class="absolute inset-[1.5px] bg-[#0a0a0a] rounded-full"></div>
+                </div>
+
+                <div class="relative flex items-center gap-3">
+                    <div class="flex items-center justify-center">
+                        <span class="absolute h-2 w-2 rounded-full bg-red-500/40 animate-ping"></span>
+                        <span class="relative h-1.5 w-1.5 rounded-full bg-red-600"></span>
+                    </div>
+
+                    <span
+                        class="text-white text-[10px] font-bold uppercase tracking-[0.3em] transition-all duration-500 group-hover:text-red-500">
+                        Explore All
+                    </span>
+
+                    <div
+                        class="relative flex items-center justify-center w-6 h-6 rounded-full border border-white/10 bg-white/5 transition-all duration-500 group-hover:border-red-600/30">
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                            class="w-3 h-3 text-gray-400 group-hover:text-white transition-transform duration-500 group-hover:translate-y-0.5"
+                            fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </div>
+                </div>
+            </button>
+        </div>
+    </main>
+    <!-- Slider -->
+    <section class="py-16 mt-10 bg-transparent relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-8 mb-10">
+            <div class="flex items-center justify-center text-center gap-3">
+                <div class="w-1.5 h-6 bg-red-600 rounded-full shadow-[0_0_15px_#dc2626]"></div>
+                <h2 class="text-white text-4xl   tracking-[0.4em] font-black opacity-90"> <span class="text-white"><span
+                            class="text-red-500 text-5xl">Q</span>uick</span><span class="text-white">Show</span>
+                    Catagerious
+                </h2>
+            </div>
+        </div>
+        <div class="relative flex overflow-hidden group">
+            <div id="logo-track" class="flex items-center gap-12 py-4 animate-infinite-scroll group-hover:paused">
+            </div>
+
+            <div id="logo-track-duplicate"
+                class="flex items-center gap-12 py-4 animate-infinite-scroll group-hover:paused" aria-hidden="true">
+            </div>
+        </div>
+    </section>
+    <!-- Footer Section -->
+    <footer class="relative bg-[#020202] pt-24 pb-12 px-6 font-sans overflow-hidden">
+
+        <div class="absolute -top-24 -left-24 w-96 h-96 bg-red-600/10 blur-[150px] rounded-full"></div>
+        <div
+            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-[300px] bg-red-900/[0.03] blur-[120px] rounded-full">
+        </div>
+
+        <div class="relative max-w-7xl mx-auto">
+
+            <div
+                class="relative group bg-gradient-to-b from-white/[0.05] to-transparent border border-white/10 rounded-[3rem] p-10 md:p-16 backdrop-blur-xl overflow-hidden">
+
+                <div
+                    class="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-red-500/50 to-transparent">
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 lg:gap-12">
+
+                    <div class="space-y-8">
+                        <div>
+                            <h2
+                                class="text-4xl font-black text-white tracking-tighter transition-transform group-hover:scale-105 duration-500">
+                                <span class="text-red-600">Q</span>S<span class="text-red-600">.</span>
+                            </h2>
+                            <p class="mt-6 text-gray-400 text-sm leading-relaxed font-medium">
+                                We redefine digital boundaries with precision and passion. Your vision, accelerated by
+                                our innovation.
+                            </p>
+                        </div>
+
+                        <div class="flex flex-wrap gap-4">
+                            <a href="#" class="block transition-all hover:-translate-y-1.5 active:scale-95">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg"
+                                    class="h-10 border border-white/5 rounded-lg shadow-2xl shadow-red-900/20">
+                            </a>
+                            <a href="#" class="block transition-all hover:-translate-y-1.5 active:scale-95">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Download_on_the_App_Store_Badge.svg"
+                                    class="h-10 border border-white/5 rounded-lg shadow-2xl shadow-red-900/20">
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="lg:pl-8">
+                        <h4 class="text-xs font-bold text-white uppercase tracking-[0.3em] mb-10 opacity-70">Sitemap
+                        </h4>
+                        <ul class="space-y-5">
+                            <li><a href="#"
+                                    class="group flex items-center text-gray-400 hover:text-white transition-all"><span
+                                        class="w-0 group-hover:w-4 h-[1px] bg-red-600 transition-all mr-0 group-hover:mr-2"></span>Experience</a>
+                            </li>
+                            <li><a href="#"
+                                    class="group flex items-center text-gray-400 hover:text-white transition-all"><span
+                                        class="w-0 group-hover:w-4 h-[1px] bg-red-600 transition-all mr-0 group-hover:mr-2"></span>Showcase</a>
+                            </li>
+                            <li><a href="#"
+                                    class="group flex items-center text-gray-400 hover:text-white transition-all"><span
+                                        class="w-0 group-hover:w-4 h-[1px] bg-red-600 transition-all mr-0 group-hover:mr-2"></span>Inquiry</a>
+                            </li>
+                            <li><a href="#"
+                                    class="group flex items-center text-gray-400 hover:text-white transition-all"><span
+                                        class="w-0 group-hover:w-4 h-[1px] bg-red-600 transition-all mr-0 group-hover:mr-2"></span>Security</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 class="text-xs font-bold text-white uppercase tracking-[0.3em] mb-10 opacity-70">Support
+                        </h4>
+                        <div class="space-y-6">
+                            <div
+                                class="p-4 bg-white/[0.03] border border-white/5 rounded-2xl hover:bg-white/[0.06] transition-all cursor-pointer">
+                                <p class="text-[10px] text-red-500 font-bold uppercase mb-1">Email Us</p>
+                                <p class="text-sm text-white font-medium">hello@quickshow.com</p>
+                            </div>
+                            <div
+                                class="p-4 bg-white/[0.03] border border-white/5 rounded-2xl hover:bg-white/[0.06] transition-all cursor-pointer">
+                                <p class="text-[10px] text-red-500 font-bold uppercase mb-1">Office</p>
+                                <p class="text-sm text-white font-medium">Faisalabad, PK</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="text-xs font-bold text-white uppercase tracking-[0.3em] mb-10 opacity-70">Stay Synced
+                        </h4>
+                        <div class="relative">
+                            <input type="email" placeholder="Join the list"
+                                class="w-full bg-white/[0.05] border border-white/10 rounded-2xl py-5 px-6 text-sm text-white focus:outline-none focus:ring-2 focus:ring-red-600/20 focus:border-red-600/40 transition-all placeholder:text-gray-600">
+                            <button
+                                class="absolute right-3 top-3 bottom-3 px-5 bg-red-600 text-white rounded-xl hover:bg-red-700 hover:shadow-[0_0_20px_rgba(220,38,38,0.3)] transition-all">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="mt-5 text-[11px] text-gray-500 italic">Weekly insights, zero noise.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 px-6 flex flex-col md:flex-row justify-between items-center gap-8">
+                <div class="flex items-center space-x-6 text-[11px] font-bold text-gray-600 uppercase tracking-widest">
+                    <p>© 2025 Ibrahim</p>
+                    <span class="w-1 h-1 bg-gray-800 rounded-full"></span>
+                    <p>Built with Tailwind</p>
+                </div>
+
+                <div class="flex space-x-4">
+                    <a href="#"
+                        class="group relative w-12 h-12 flex items-center justify-center bg-white/5 rounded-2xl border border-white/10 transition-all hover:bg-red-600 hover:-translate-y-2 hover:shadow-[0_10px_20px_rgba(220,38,38,0.2)]">
+                        <svg class="w-5 h-5 text-gray-400 group-hover:text-white transition-colors" fill="currentColor"
+                            viewBox="0 0 24 24">
+                            <path
+                                d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                        </svg>
+                    </a>
+                    <a href="#"
+                        class="group relative w-12 h-12 flex items-center justify-center bg-white/5 rounded-2xl border border-white/10 transition-all hover:bg-red-600 hover:-translate-y-2 hover:shadow-[0_10px_20px_rgba(220,38,38,0.2)]">
+                        <svg class="w-5 h-5 text-gray-400 group-hover:text-white transition-colors" fill="currentColor"
+                            viewBox="0 0 24 24">
+                            <path
+                                d="M12.315 2c2.43 0 2.784.012 3.855.064 1.019.046 1.582.21 1.95.351.488.19.836.417 1.202.783.366.366.593.714.783 1.202.14.368.305.931.351 1.95.051 1.07.063 1.424.063 3.855s-.012 2.784-.064 3.855c-.046 1.019-.21 1.582-.351 1.95-.19.488-.417.836-.783 1.202-.366.366-.714.593-1.202.783-.368.14-.931.305-1.95.351-1.07.051-1.424.063-3.855.063s-2.784-.012-3.855-.064c-1.019-.046-1.582-.21-1.95-.351-.488-.19-.836-.417-1.202-.783-.366-.366-.593-.714-.783-1.202-.14-.368-.305-.931-.351-1.95-.051-1.07-.063-1.424-.063-3.855s.012-2.784.064-3.855c.046-1.019.21-1.582.351-1.95.19-.488.417-.836.783-1.202.366-.366.714-.593 1.202-.783.368-.14.931-.305 1.95-.351 1.07-.051 1.424-.063 3.855-.063zm0-2c-2.482 0-2.784.01-3.756.055-1.027.047-1.729.21-2.344.448-.636.248-1.176.579-1.714 1.117-.538.538-.869 1.078-1.117 1.714-.239.615-.401 1.317-.448 2.344-.045.972-.055 1.274-.055 3.756s.01 2.784.055 3.756c.047 1.027.21 1.729.448 2.344.248.636.579 1.176 1.117 1.714.538.538 1.078.869 1.714 1.117.615.239 1.317.401 2.344.448.972.045 1.274.055 3.756.055s2.784-.01 3.756-.055c1.027-.047 1.729-.21 2.344-.448.636-.248 1.176-.579 1.714-1.117.538-.538.869-1.078 1.117-1.714.239-.615.401-1.317.448-2.344.045-.972.055-1.274.055-3.756s-.01-2.784-.055-3.756c-.047-1.027-.21-1.729-.448-2.344-.248-.636-.579-1.176-1.117-1.714-.538-.538-1.078-.869-1.714-1.117-.615-.239-1.317-.401-2.344-.448-.972-.045-1.274-.055-3.756-.055z" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script>
+        // Simple Countdown Logic
+        function updateTimer() {
+            const days = document.getElementById('days');
+            const hours = document.getElementById('hours');
+            // Hum sirf visuals ke liye value thodi change kar dete hain animations ke liye
+            // Real world mein aap yahan Date() object use karenge
+        }
+        setInterval(updateTimer, 1000);
+        
+        // Load releases from JSON and render dynamically
+        async function loadAndRenderReleases() {
+            try {
+                const response = await fetch('movies_new.json');
+                const data = await response.json();
+                
+                // Find the releases container
+                const releasesContainer = document.querySelector('.space-y-6');
+                if (!releasesContainer) return;
+                
+                // Clear and render release cards
+                releasesContainer.innerHTML = '';
+                data.releasesCards.forEach(release => {
+                    const card = createReleaseCard(release);
+                    releasesContainer.appendChild(card);
+                });
+            } catch (error) {
+                console.error('Error loading releases:', error);
+            }
+        }
+        
+        function createReleaseCard(release) {
+            const div = document.createElement('div');
+            div.className = 'release-card p-6 md:p-10 rounded-[2.5rem] flex flex-col md:flex-row items-center gap-10';
+            
+            // Parse date for display
+            const parts = release.releaseDate.split(' ');
+            const day = parts[0];
+            const month = parts[1];
+            const year = parts[2];
+            
+            div.innerHTML = `
+                <div class="w-full md:w-32 text-center md:text-left">
+                    <span class="block text-4xl font-black italic text-red-600">${day}</span>
+                    <span class="text-xs font-bold text-gray-500 uppercase tracking-[0.2em]">${month} ${year}</span>
+                </div>
+                <div class="w-full md:w-48 h-64 rounded-3xl overflow-hidden shadow-2xl">
+                    <img src="${release.poster}" class="w-full h-full object-cover" alt="${release.title}">
+                </div>
+                <div class="flex-1">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="px-3 py-1 bg-white/5 rounded-lg text-[8px] font-black uppercase text-gray-400">${release.genre}</span>
+                        ${release.badge ? `<span class="px-3 py-1 bg-white/5 rounded-lg text-[8px] font-black uppercase text-yellow-500">${release.badge}</span>` : ''}
+                    </div>
+                    <h3 class="text-4xl font-black italic uppercase tracking-tighter mb-4">${release.title}</h3>
+                    <p class="text-gray-500 text-sm max-w-xl leading-relaxed">${release.description}</p>
+                </div>
+                <div class="w-full md:w-auto">
+                    <button class="w-full md:w-auto px-10 py-5 bg-white text-black rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-red-600 hover:text-white transition-all shadow-xl">
+                        Remind Me
+                    </button>
+                </div>
+            `;
+            
+            return div;
+        }
+        
+        // Load on page load
+        document.addEventListener('DOMContentLoaded', loadAndRenderReleases);
+    </script>
+    <script src="main.js"></script>
+</body>
+
+</html>

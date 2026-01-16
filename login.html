@@ -1,0 +1,315 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickShow | VIP Cinema Executive</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.css" />
+    <style>
+        :root {
+            --primary: #ff0015;
+            --primary-glow: rgba(255, 0, 21, 0.4);
+ 
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg);
+            color: #fff;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin: 0;
+        }
+
+        /* --- CINEMATIC BACKGROUND --- */
+        .bg-canvas {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background: radial-gradient(circle at 50% 50%, #120505 0%, #020202 100%);
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.15;
+            animation: pulse 12s infinite alternate ease-in-out;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1) translate(0, 0); }
+            100% { transform: scale(1.4) translate(8%, 8%); }
+        }
+
+        /* --- THE MASTER WIDE CARD --- */
+        .master-card {
+            background: rgba(15, 15, 15, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(60px);
+            border-radius: 40px;
+            width: 95%;
+            max-width: 1050px; 
+            display: flex;
+            position: relative;
+            box-shadow: 0 100px 200px -50px rgba(0,0,0,1);
+            overflow: hidden;
+            animation: slideIn 0.8s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Left Side: VIP Section */
+        .side-panel {
+            width: 42%;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, transparent 100%);
+            padding: 50px;
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* VIP Card Visual */
+        .vip-card-visual {
+            background: linear-gradient(135deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.02) 100%);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 28px;
+            margin-top: 30px;
+            position: relative;
+            transform: perspective(1000px) rotateY(-5deg);
+            transition: 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+        }
+
+        .vip-card-visual:hover {
+            transform: perspective(1000px) rotateY(0deg) scale(1.02);
+            border-color: var(--primary);
+        }
+
+        .vip-card-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: #fff;
+            color: #000;
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 25px;
+            transition: 0.3s;
+            width: 100%;
+        }
+
+        .vip-card-btn:hover {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 10px 20px var(--primary-glow);
+        }
+
+        /* Right Side: Form */
+        .form-panel {
+            width: 58%;
+            padding: 60px 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .input-box {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .input-box input {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 18px;
+            padding: 18px 24px;
+            font-size: 14px;
+            transition: 0.4s;
+            outline: none;
+            color: #fff;
+        }
+
+        .input-box input:focus {
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.07);
+            box-shadow: 0 0 30px var(--primary-glow);
+        }
+
+        .input-box i {
+            position: absolute;
+            right: 24px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255, 255, 255, 0.2);
+            font-size: 20px;
+        }
+
+        .action-btn {
+            width: 100%;
+            padding: 20px;
+            background: #fff;
+            color: #000;
+            border-radius: 18px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 12px;
+            transition: 0.5s;
+            cursor: pointer;
+        }
+
+        .action-btn:hover {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 20px 40px var(--primary-glow);
+            letter-spacing: 5px;
+        }
+
+        .loader-spin {
+            display: none;
+            width: 18px; height: 18px;
+            border: 2px solid rgba(0,0,0,0.1);
+            border-top-color: #000;
+            border-radius: 50%;
+            animation: rotate 0.8s linear infinite;
+        }
+        @keyframes rotate { to { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+     <!-- background -->
+    <div class="fixed inset-0 min-h-screen w-full overflow-hidden -z-20">
+        <div class="absolute inset-0 bg-[#0a0505]"></div>
+        <div class="absolute top-10 left-10 w-96 h-96 bg-red-900 rounded-full blur-3xl opacity-50"></div>
+        <div class="absolute bottom-16 right-16 w-120 h-120 bg-red-900 rounded-full blur-3xl opacity-50"></div>
+        <div class="absolute top-32 right-40 w-64 h-64 bg-red-900 rounded-full blur-2xl opacity-40"></div>
+        <div class="absolute bottom-40 left-32 w-80 h-80 bg-red-900 rounded-full blur-2xl opacity-40"></div>
+    </div>
+
+ 
+
+    <div class="master-card">
+        <div class="side-panel">
+            <div>
+                <div class="flex items-center gap-3 mb-10">
+                    <div class="w-10 h-10 bg-red-600 rounded-xl flex items-center justify-center shadow-xl rotate-3">
+                        <i class="ri-shield-flash-line text-xl"></i>
+                    </div>
+                    <span class="font-black text-xl tracking-tighter uppercase italic">Quick<span class="text-red-600">Show.</span></span>
+                </div>
+
+                <div class="vip-card-visual">
+                    <div class="flex justify-between items-start mb-6">
+                        <span class="bg-red-600 text-[9px] font-black px-3 py-1 rounded-md uppercase tracking-widest">Elite Member</span>
+                        <i class="ri-signal-tower-fill text-white/20 text-xl"></i>
+                    </div>
+                    
+                    <div class="space-y-3 mb-6">
+                        <p class="text-[10px] text-gray-500 font-bold uppercase tracking-[0.3em]">Access Status</p>
+                        <h4 class="text-lg font-bold tracking-tight text-white/90">Premium Cinema Lounge</h4>
+                    </div>
+
+                    <a href="vip.html" class="vip-card-btn">
+                        <span>Get VIP Pass</span>
+                        <i class="ri-arrow-right-up-line"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="flex gap-3">
+                <button class="flex-1 bg-white/5 border border-white/5 py-3 rounded-xl hover:bg-white/10 transition flex items-center justify-center gap-2 text-[10px] font-bold">
+                    <i class="ri-google-fill text-sm"></i> GOOGLE
+                </button>
+                <button class="flex-1 bg-white/5 border border-white/5 py-3 rounded-xl hover:bg-white/10 transition flex items-center justify-center gap-2 text-[10px] font-bold">
+                    <i class="ri-discord-fill text-sm text-indigo-400"></i> DISCORD
+                </button>
+            </div>
+        </div>
+
+        <div class="form-panel">
+            <div class="mb-10">
+                <h3 class="text-4xl font-black tracking-tight mb-2">Login<span class="text-red-600">.</span></h3>
+                <p class="text-sm text-gray-500">Identification required for VIP servers.</p>
+            </div>
+
+            <form onsubmit="handleLogin(event)">
+                <div class="input-box">
+                    <input type="email" placeholder="VIP Cinema ID" required>
+                    <i class="ri-user-secret-line"></i>
+                </div>
+
+                <div class="input-box">
+                    <input type="password" placeholder="Passkey" required>
+                    <i class="ri-lock-password-line"></i>
+                </div>
+
+                <div class="flex justify-between items-center mb-10 px-1">
+                    <label class="flex items-center gap-2 text-[11px] text-gray-500 cursor-pointer">
+                        <input type="checkbox" class="accent-red-600"> Keep me Identification
+                    </label>
+                    <a href="vip.html" class="text-[11px] font-black text-gray-600 hover:text-red-500 uppercase tracking-widest transition">Lost Key?</a>
+                </div>
+
+                <button type="submit" id="submitBtn" class="action-btn flex items-center justify-center gap-3">
+                    <span id="btnText">Initiate Session</span>
+                    <div class="loader-spin" id="loader"></div>
+                </button>
+            </form>
+
+            <div class="mt-10 text-center">
+                <p class="text-xs text-gray-600 font-bold uppercase tracking-widest">
+                    Requesting Access? <a href="#" class="text-white hover:text-red-500 transition underline underline-offset-8 decoration-red-600">Apply Here</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function handleLogin(e) {
+            e.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            const btnText = document.getElementById('btnText');
+            const loader = document.getElementById('loader');
+            
+            // Step 1: Loading Start
+            btnText.innerText = "AUTHENTICATING...";
+            loader.style.display = "block";
+            btn.style.pointerEvents = "none";
+            btn.style.opacity = "0.8";
+
+            setTimeout(() => {
+                // Step 2: Success State (Button becomes Green)
+                btn.style.opacity = "1";
+                btn.style.background = "#00ff62";
+                btn.style.color = "#000";
+                btnText.innerText = "ACCESS GRANTED";
+                loader.style.display = "none";
+                btn.style.boxShadow = "0 0 50px rgba(0, 255, 98, 0.4)";
+                
+                // Step 3: Redirect to Home Page after 1 second
+                setTimeout(() => {
+                    window.location.href = "index.html"; // Yahan apne page ka link daalen
+                }, 1000);
+
+            }, 2000);
+        } 
+    </script>
+</body>
+</html>

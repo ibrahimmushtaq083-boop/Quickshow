@@ -1,0 +1,858 @@
+{
+  "heroSlides": [
+    {
+      "id": 0,
+      "title": "Guardians of the Galaxy",
+      "genre": "Action | Adventure | Sci-Fi",
+      "year": "2018",
+      "duration": "2h 8m",
+      "description": "A group of intergalactic criminals must pull together to stop a fanatical warrior with plans to purge the universe.",
+      "poster": "/img/poster/poster1.jpg",
+      "gradient": "from-red-500 to-blue-900",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/ForBiggerBlazes.mp4",
+      "trailerSrc": "https://www.youtube.com/watch?v=d96cjJhvlMA"
+    },
+    {
+      "id": 1,
+      "title": "The Bad Guys",
+      "genre": "Animation | Comedy | Crime",
+      "year": "2022",
+      "duration": "1h 40m",
+      "description": "Several reformed yet misunderstood criminal animals attempt to become good, with some disastrous results along the way.",
+      "poster": "/img/poster/poster2.jpg",
+      "gradient": "from-red-500 to-yellow-500",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/BigBuckBunny.mp4",
+      "trailerSrc": "https://www.youtube.com/watch?v=m8Xt0yXaDPU"
+    },
+    {
+      "id": 2,
+      "title": "Elio The Adventure",
+      "genre": "Animation | Adventure | Comedy",
+      "year": "2025",
+      "duration": "1h 30m",
+      "description": "A space fanatic with an active imagination and a huge alien obsession is mistakenly beamed up to an alien spaceship.",
+      "poster": "/img/poster/poster3.jpg",
+      "gradient": "from-red-500 to-[#6390AC]",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/ElephantsDream.mp4",
+      "trailerSrc": "https://www.youtube.com/watch?v=example-elio"
+    },
+    {
+      "id": 3,
+      "title": "Jurassic World",
+      "genre": "Action | Adventure | Sci-Fi",
+      "year": "2015",
+      "duration": "2h 4m",
+      "description": "A new theme park built on the original site of Jurassic Park creates a genetically modified hybrid dinosaur which escapes containment.",
+      "poster": "/img/poster/poster4.jpg",
+      "gradient": "from-red-500 to-[#1C201F]",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/ForBiggerBlazes.mp4",
+      "trailerSrc": "https://www.youtube.com/watch?v=RFinNxS5KN4"
+    },
+    {
+      "id": 4,
+      "title": "Pacific Rim: Uprising",
+      "genre": "Action | Adventure | Sci-Fi",
+      "year": "2016",
+      "duration": "2h 43m",
+      "description": "The Fight to Save Humanity Continues as a New Generation of Pilots take on the Kaiju threat.",
+      "poster": "/img/poster/poster5.jpg",
+      "gradient": "from-red-500 to-[#74361F]",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/BigBuckBunny.mp4",
+      "trailerSrc": "https://www.youtube.com/watch?v=_EhiLLOhVis"
+    },
+    {
+      "id": 5,
+      "title": "Welcome to Jumanji",
+      "genre": "Action | Adventure | Comedy",
+      "year": "2015",
+      "duration": "2h 23m",
+      "description": "An adventure full of challenges and monsters in the wild jungle.",
+      "poster": "/img/poster/poster6.jpg",
+      "gradient": "from-red-500 to-[#885F35]",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/ElephantsDream.mp4",
+      "trailerSrc": "https://www.youtube.com/watch?v=2QKg5SZ_35I"
+    }
+  ],
+  "moviesPageCards": [
+    {
+      "id": 101,
+      "title": "Tron Ares",
+      "subtitle": "A Sci-Fi Action Film",
+      "genre": "Sci-Fi • Action • Adventure • 2h 15m",
+      "description": "A program enters the real world in this thrilling sci-fi adventure.",
+      "poster": "/img/movies/h1.jpg",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/ForBiggerBlazes.mp4",
+      "trailerSrc": "https://www.youtube.com/watch?v=example-tron"
+    },
+    {
+      "id": 102,
+      "title": "Thunderbolts",
+      "subtitle": "A Marvel Studios Film",
+      "genre": "Action | Adventure | Superhero • 2h 25m",
+      "description": "A team of anti-heroes comes together for a dangerous mission.",
+      "poster": "/img/movies/h2.jpg",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/BigBuckBunny.mp4",
+      "trailerSrc": "https://www.youtube.com/watch?v=example-thunderbolts"
+    },
+    {
+      "id": 103,
+      "title": "Mickey 17",
+      "subtitle": "A Bong Joon-ho Film",
+      "genre": "Sci-Fi | Drama | Mystery • 2h 18m",
+      "description": "An expendable employee is sent to colonize an ice world.",
+      "poster": "/img/movies/h3.jpg",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/ElephantsDream.mp4",
+      "trailerSrc": "https://www.youtube.com/watch?v=example-mickey17"
+    },
+    {
+      "id": 104,
+      "title": "F1",
+      "subtitle": "A Sports Drama Film",
+      "genre": "Action | Sports | Drama • 2h 35m",
+      "description": "The high-speed world of Formula 1 racing comes to life.",
+      "poster": "/img/movies/h4.jpg",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/ForBiggerBlazes.mp4",
+      "trailerSrc": "https://www.youtube.com/watch?v=example-f1"
+    },
+    {
+      "id": 105,
+      "title": "Captain America: Brave New World",
+      "subtitle": "A Marvel Studios Film",
+      "genre": "Action • Superhero • Adventure • 2h 28m",
+      "description": "Sam Wilson takes on the mantle of Captain America in a new world order.",
+      "poster": "/img/movies/h5.jpg",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/BigBuckBunny.mp4",
+      "trailerSrc": "https://www.youtube.com/watch?v=example-captainamerica"
+    },
+    {
+      "id": 106,
+      "title": "The Black Phone 2",
+      "subtitle": "A Horror Thriller Film",
+      "genre": "Horror | Thriller | Mystery • 1h 58m",
+      "description": "The terrifying sequel to the hit horror film about a mysterious phone.",
+      "poster": "/img/movies/h6.jpg",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/ElephantsDream.mp4",
+      "trailerSrc": "https://www.youtube.com/watch?v=example-blackphone2"
+    },
+    {
+      "id": 107,
+      "title": "Black in Action",
+      "subtitle": "An Action Comedy Film",
+      "genre": "Action | Comedy | Adventure • 1h 52m",
+      "description": "A hilarious action-packed adventure with unexpected twists.",
+      "poster": "/img/movies/h7.jpg",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/ForBiggerBlazes.mp4",
+      "trailerSrc": "https://www.youtube.com/watch?v=example-blackinaction"
+    },
+    {
+      "id": 108,
+      "title": "Bring Her Home",
+      "subtitle": "A Thriller Drama Film",
+      "genre": "Thriller | Drama | Mystery • 2h 08m",
+      "description": "A father's desperate search for his missing daughter leads to dark secrets.",
+      "poster": "/img/movies/h8.jpg",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/BigBuckBunny.mp4",
+      "trailerSrc": "https://www.youtube.com/watch?v=example-bringherhome"
+    },
+    {
+      "id": 109,
+      "title": "The Accountant 2",
+      "subtitle": "A Thriller Action Film",
+      "genre": "Thriller • Action • Crime • 2h 18m",
+      "description": "Christian Wolff returns for another high-stakes accounting job with deadly consequences.",
+      "poster": "/img/movies/h9.jpg",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/ElephantsDream.mp4",
+      "trailerSrc": "https://www.youtube.com/watch?v=example-accountant2"
+    },
+    {
+      "id": 110,
+      "title": "A Working Man",
+      "subtitle": "A Drama Film",
+      "genre": "Drama | Biography | Family • 1h 52m",
+      "description": "A heartfelt story about an ordinary man's extraordinary journey through life's challenges.",
+      "poster": "/img/movies/h10.jpg",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/ForBiggerBlazes.mp4",
+      "trailerSrc": "https://www.youtube.com/watch?v=example-workingman"
+    },
+    {
+      "id": 111,
+      "title": "28 Years Later",
+      "subtitle": "A Horror Sequel Film",
+      "genre": "Horror | Thriller | Sci-Fi • 1h 58m",
+      "description": "The long-awaited sequel returns to a world devastated by the rage virus decades later.",
+      "poster": "/img/movies/h11.jpg",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/BigBuckBunny.mp4",
+      "trailerSrc": "https://www.youtube.com/watch?v=example-28yearslater"
+    },
+    {
+      "id": 112,
+      "title": "Only Monsters Play God",
+      "subtitle": "A Psychological Thriller Film",
+      "genre": "Thriller | Drama | Mystery • 2h 12m",
+      "description": "A psychological thriller exploring the dark side of human nature and power.",
+      "poster": "/img/movies/h12.jpg",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/ElephantsDream.mp4",
+      "trailerSrc": "https://www.youtube.com/watch?v=example-monstersplaygo"
+    }
+  ],
+  "seriesCards": [
+    {
+      "id": 201,
+      "title": "Outside the Wire",
+      "subtitle": "A James Cameron Film",
+      "genre": "Action • Adventure • Sci-Fi • 2h 17m",
+      "description": "Jake Sully faces new threats from the fiery Ash People on Pandora.",
+      "poster": "/img/series/a1.jpg",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/ForBiggerBlazes.mp4",
+      "trailerSrc": "https://www.youtube.com/watch?v=example-outside"
+    },
+    {
+      "id": 202,
+      "title": "House of Cards",
+      "subtitle": "A Drama Thriller Series",
+      "genre": "Action | Adventure | Sci-Fi • 1h 12m",
+      "description": "Frank Underwood's ruthless rise to power in the political arena.",
+      "poster": "/img/series/a2.jpg",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/BigBuckBunny.mp4",
+      "trailerSrc": "https://www.youtube.com/watch?v=example-hoc"
+    },
+    {
+      "id": 203,
+      "title": "Better Call Saul",
+      "subtitle": "A Crime Drama Series",
+      "genre": "Action | Adventure | Sci-Fi • 1h 53m",
+      "description": "The transformation of Jimmy McGill into the morally challenged lawyer Saul Goodman.",
+      "poster": "/img/series/a3.jpg",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/ElephantsDream.mp4",
+      "trailerSrc": "https://www.youtube.com/watch?v=example-bcs"
+    },
+    {
+      "id": 204,
+      "title": "The Mandalorian",
+      "subtitle": "A Sci-Fi Adventure Series",
+      "genre": "Action | Adventure | Romance • 1h 23m",
+      "description": "A lone bounty hunter in the Star Wars universe protects a mysterious force-sensitive child.",
+      "poster": "/img/series/a4.jpg",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/ForBiggerBlazes.mp4",
+      "trailerSrc": "https://www.youtube.com/watch?v=example-mandalorian"
+    },
+    {
+      "id": 205,
+      "title": "Succession",
+      "subtitle": "A Sci-Fi Adventure Series",
+      "genre": "Action • Adventure • Sci-Fi • 1h 27m",
+      "description": "A drama series that follows the power struggles within a wealthy family-owned media empire.",
+      "poster": "/img/series/a5.jpg",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/BigBuckBunny.mp4",
+      "trailerSrc": "https://www.youtube.com/watch?v=example-succession"
+    },
+    {
+      "id": 206,
+      "title": "Fear the Walking Dead",
+      "subtitle": "Horror Thriller Series",
+      "genre": "Action | Adventure | Sci-Fi • 2h 2m",
+      "description": "A spinoff of The Walking Dead exploring the early days of the zombie apocalypse.",
+      "poster": "/img/series/a6.jpg",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/ElephantsDream.mp4",
+      "trailerSrc": "https://www.youtube.com/watch?v=example-ftwd"
+    },
+    {
+      "id": 207,
+      "title": "The Beach Boys",
+      "subtitle": "A Musical Drama Series",
+      "genre": "Action | Adventure | Sci-Fi • 2h 23m",
+      "description": "A musical drama series exploring the rise and fall of the legendary Beach Boys.",
+      "poster": "/img/series/a7.jpg",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/ForBiggerBlazes.mp4",
+      "trailerSrc": "https://www.youtube.com/watch?v=example-beachboys"
+    },
+    {
+      "id": 208,
+      "title": "Yellowstone",
+      "subtitle": "A Drama Western Series",
+      "genre": "Action | Adventure | Romance • 2h 42m",
+      "description": "A drama western series that explores themes of family, power, and survival in the modern American West.",
+      "poster": "/img/series/a8.jpg",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/BigBuckBunny.mp4",
+      "trailerSrc": "https://www.youtube.com/watch?v=example-yellowstone"
+    }
+  ],
+  "releasesCards": [
+    {
+      "id": 301,
+      "releaseDate": "22 Nov 2024",
+      "title": "Wicked: Part One",
+      "genre": "Action / Sci-Fi",
+      "badge": "IMAX Special",
+      "description": "After two decades as one of the most beloved and enduring musicals on the stage, Wicked makes its long-awaited journey to the big screen.",
+      "poster": "https://m.media-amazon.com/images/M/MV5BMzU5ZGYzNmQtMTdhYy00OGRiLTg0NmQtYjVjNzliZTg1ZGE4XkEyXkFqcGc@._V1_.jpg",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/ForBiggerBlazes.mp4"
+    },
+    {
+      "id": 302,
+      "releaseDate": "13 Dec 2024",
+      "title": "Kraven The Hunter",
+      "genre": "Animation / Adventure",
+      "badge": "Marvel Release",
+      "description": "The visceral story of how and why one of Marvel's most iconic villains came to be.",
+      "poster": "https://gfx.videobuster.de/archive/v/cL99drKH-vJwce68vfQJaAwcz0lMkawsyUyRjA2JTJGaW1hmSUyRmpwZWclMkY2Y65ii2QxY2Zh6DdkMDAyY8zCZLE0YWJlMC5qcGcmcj1opjAw/kraven-the-hunter-poster.jpg",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/BigBuckBunny.mp4"
+    },
+    {
+      "id": 303,
+      "releaseDate": "20 Dec 2024",
+      "title": "Mufasa: Lion King",
+      "genre": "Family / Adventure",
+      "badge": "Family Film",
+      "description": "Exploring the rise of one of the greatest kings of the Pride Lands, Mufasa, and his complicated relationship with Taka.",
+      "poster": "https://th.bing.com/th/id/R.7c5ed6420c557b0c944ead77062b3502?rik=0e5Sp4gCZNFz3g&riu=http%3a%2f%2fwww.impawards.com%2f2024%2fposters%2fmufasa_the_lion_king_ver2.jpg&ehk=0TtzQEm5ZrY45TaYTAcLzmH5VqHu1ddfdUp4CgxjJ0g%3d&risl=&pid=ImgRaw&r=0",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/ElephantsDream.mp4"
+    },
+    {
+      "id": 304,
+      "releaseDate": "25 Dec 2024",
+      "title": "Sonic Hedgehog 3",
+      "genre": "Action / Sci-Fi",
+      "badge": "Game Adaptation",
+      "description": "Sonic, Knuckles, and Tails reunite to face a powerful new adversary, Shadow the Hedgehog, who has mysterious past origins.",
+      "poster": "https://tse4.mm.bing.net/th/id/OIP.nUOvk3m3zSMXyvMhXXfOkQAAAA?w=300&h=442&rs=1&pid=ImgDetMain&o=7&rm=3",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/ForBiggerBlazes.mp4"
+    },
+    {
+      "id": 305,
+      "releaseDate": "14 Feb 2025",
+      "title": "Captain America 4",
+      "genre": "Action / Thriller",
+      "badge": "Marvel Release",
+      "description": "Sam Wilson finds himself in the middle of an international incident as he takes on the mantle of Captain America in a dangerous new world.",
+      "poster": "https://tse4.mm.bing.net/th/id/OIP.LG0ECD8sNc1WIM2xUYxXJQHaK7?rs=1&pid=ImgDetMain&o=7&rm=3",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/BigBuckBunny.mp4"
+    },
+    {
+      "id": 306,
+      "releaseDate": "11 Jul 2025",
+      "title": "Superman: Legacy",
+      "genre": "Action / Sci-Fi",
+      "badge": "DC Release",
+      "description": "A new chapter begins as Superman journeys to reconcile his Kryptonian heritage with his human upbringing in Smallville.",
+      "poster": "https://static1.srcdn.com/wordpress/wp-content/uploads/2025/05/superman-2025-poster.jpeg",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/ElephantsDream.mp4"
+    },
+    {
+      "id": 307,
+      "releaseDate": "23 May 2025",
+      "title": "M:I - Dead Reckoning 2",
+      "genre": "Action / Adventure",
+      "badge": "Sequel",
+      "description": "Ethan Hunt and his IMF team face their most dangerous mission yet, tracking down a terrifying new weapon that threatens humanity.",
+      "poster": "https://th.bing.com/th/id/R.ab3a1533cd6bb7923e4a9d43a6c77337?rik=gHuYsMEWPpXdXw&riu=http%3a%2f%2fwww.impawards.com%2f2023%2fposters%2fmission_impossible__dead_reckoning_part_one_xxlg.jpg&ehk=xX%2fV5i0Qdh%2bYxU7cUWxR82SkbT0HJUKZsn%2b9YEzYCdI%3d&risl=&pid=ImgRaw&r=0",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/ForBiggerBlazes.mp4"
+    },
+    {
+      "id": 308,
+      "releaseDate": "01 May 2026",
+      "title": "Avengers: Doomsday",
+      "genre": "Action / Fantasy",
+      "badge": "Marvel Event",
+      "description": "The Avengers must assemble once again to face a cosmic threat that could rewrite the history of the entire multiverse.",
+      "poster": "https://tse4.mm.bing.net/th/id/OIP.bXOhilUI-D25aZPA2IboFwHaJQ?rs=1&pid=ImgDetMain&o=7&rm=3",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/BigBuckBunny.mp4"
+    }
+  ],
+  "movieCards": [
+    {
+      "id": 1,
+      "title": "Avatar 3",
+      "subtitle": "Upcoming Film",
+      "genre": "Action • Adventure • Sci-Fi",
+      "duration": "3h 17m",
+      "description": "Jake Sully face new threats from the fiery Ash People on Pandora.",
+      "poster": "/img/card/card1.webp",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/ForBiggerBlazes.mp4",
+      "trailerSrc": "https://www.youtube.com/watch?v=example-avatar3"
+    },
+    {
+      "id": 2,
+      "title": "Jurassic World",
+      "subtitle": "Action Blockbuster",
+      "genre": "Action | Adventure | Sci-Fi",
+      "duration": "2h 12m",
+      "description": "The latest entry in the Jurassic franchise, featuring a new story set in the world of dinosaurs.",
+      "poster": "/img/card/card2.jpg",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/BigBuckBunny.mp4",
+      "trailerSrc": "https://www.youtube.com/watch?v=fb5ELWi-ekk"
+    },
+    {
+      "id": 3,
+      "title": "Pacific Rim 3",
+      "subtitle": "Sci-Fi Epic",
+      "genre": "Action | Adventure | Sci-Fi",
+      "duration": "1h 23m",
+      "description": "Pacific rim fight with kaiju and protected with Humanity.",
+      "poster": "/img/card/card3.jpg",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/ElephantsDream.mp4",
+      "trailerSrc": "https://www.youtube.com/watch?v=example-pacific-rim3"
+    },
+    {
+      "id": 4,
+      "title": "Jumanji 2",
+      "subtitle": "Adventure Film",
+      "genre": "Action | Adventure | Comedy",
+      "duration": "2h 42m",
+      "description": "Jumanji adventure with new world and new Expansive Product.",
+      "poster": "/img/card/card4.jpg",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/ForBiggerBlazes.mp4",
+      "trailerSrc": "https://www.youtube.com/watch?v=rBxcF-r9Ibs"
+    },
+    {
+      "id": 5,
+      "title": "Red One",
+      "subtitle": "Fantasy Action",
+      "genre": "Action | Adventure | Fantasy",
+      "duration": "1h 57m",
+      "description": "Red One to finished the Devil and changed the world.",
+      "poster": "/img/card/card5.jpg",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/BigBuckBunny.mp4",
+      "trailerSrc": "https://www.youtube.com/watch?v=example-red-one"
+    },
+    {
+      "id": 6,
+      "title": "Dunkirk",
+      "subtitle": "War Drama",
+      "genre": "Action | War | Drama",
+      "duration": "1h 57m",
+      "description": "Finishes the world war to against with kafir.",
+      "poster": "/img/card/card6.jpg",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/ElephantsDream.mp4",
+      "trailerSrc": "https://www.youtube.com/watch?v=F-eMt3SrfFU"
+    },
+    {
+      "id": 7,
+      "title": "Fantastic Beast 3",
+      "subtitle": "Magic Adventure",
+      "genre": "Action • Adventure • Fantasy",
+      "duration": "1h 47m",
+      "description": "Its protected the magic for next generations and fight with evil magician.",
+      "poster": "/img/card/card7.jpg",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/ForBiggerBlazes.mp4",
+      "trailerSrc": "https://www.youtube.com/watch?v=Y9dr2zw-TXQ"
+    },
+    {
+      "id": 8,
+      "title": "Predator 3",
+      "subtitle": "Horror Thriller",
+      "genre": "Action | Horror | Sci-Fi",
+      "duration": "2h 37m",
+      "description": "Face new threats from the deadly predators hunting in the shadows.",
+      "poster": "/img/card/card8.jpg",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/BigBuckBunny.mp4",
+      "trailerSrc": "https://www.youtube.com/watch?v=example-predator3"
+    }
+  ],
+  "trendingSeries": [
+    {
+      "id": 1,
+      "title": "Stranger Things",
+      "genre": "Drama • Fantasy • Horror",
+      "seasons": "4 Seasons",
+      "description": "A group of young friends discover supernatural forces in their small town.",
+      "poster": "/img/card/n1.jpg",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/ForBiggerBlazes.mp4",
+      "trailerSrc": "https://www.youtube.com/watch?v=b9EkMc79ZSU"
+    },
+    {
+      "id": 2,
+      "title": "The Last of Us",
+      "genre": "Action • Adventure • Drama",
+      "seasons": "1 Season",
+      "description": "A post-apocalyptic survival story following Joel and Ellie.",
+      "poster": "/img/card/n2.jpg",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/BigBuckBunny.mp4",
+      "trailerSrc": "https://www.youtube.com/watch?v=uLtkt8BonwM"
+    },
+    {
+      "id": 3,
+      "title": "Wednesday",
+      "genre": "Comedy • Crime • Fantasy",
+      "seasons": "1 Season",
+      "description": "Wednesday Addams navigates life at Nevermore Academy.",
+      "poster": "/img/card/n3.jpg",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/ElephantsDream.mp4",
+      "trailerSrc": "https://www.youtube.com/watch?v=Di310WS8zLk"
+    },
+    {
+      "id": 4,
+      "title": "Breaking Bad",
+      "genre": "Crime • Drama • Thriller",
+      "seasons": "5 Seasons",
+      "description": "A chemistry teacher turned drug kingpin's descent into crime.",
+      "poster": "/img/card/n4.jpg",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/ForBiggerBlazes.mp4",
+      "trailerSrc": "https://www.youtube.com/watch?v=HhesaQXLuRY"
+    },
+    {
+      "id": 5,
+      "title": "Game of Thrones",
+      "genre": "Action • Adventure • Drama",
+      "seasons": "8 Seasons",
+      "description": "Noble families vie for control of the Iron Throne.",
+      "poster": "/img/card/n5.jpg",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/BigBuckBunny.mp4",
+      "trailerSrc": "https://www.youtube.com/watch?v=bjqEWgDVPe0"
+    },
+    {
+      "id": 6,
+      "title": "The Witcher",
+      "genre": "Action • Adventure • Fantasy",
+      "seasons": "3 Seasons",
+      "description": "A monster hunter navigates a world of magic and politics.",
+      "poster": "/img/card/n6.jpg",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/ElephantsDream.mp4",
+      "trailerSrc": "https://www.youtube.com/watch?v=ndl1W4ltcmg"
+    },
+    {
+      "id": 7,
+      "title": "Money Heist",
+      "genre": "Crime • Drama • Thriller",
+      "seasons": "5 Parts",
+      "description": "Criminals execute elaborate heists orchestrated by The Professor.",
+      "poster": "/img/card/n7.jpg",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/ForBiggerBlazes.mp4",
+      "trailerSrc": "https://www.youtube.com/watch?v=_InqQJRqGW4"
+    },
+    {
+      "id": 8,
+      "title": "Alice in Borderland",
+      "genre": "Action • Mystery • Sci-Fi",
+      "seasons": "2 Seasons",
+      "description": "Friends trapped in Tokyo must play deadly games to survive.",
+      "poster": "/img/card/n8.jpg",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/BigBuckBunny.mp4",
+      "trailerSrc": "https://www.youtube.com/watch?v=49_44FFKZ1M"
+    },
+    {
+      "id": 9,
+      "title": "Squid Game",
+      "genre": "Action • Drama • Thriller",
+      "seasons": "1 Season",
+      "description": "Desperate contestants compete in deadly children's games for money.",
+      "poster": "/img/card/n9.jpg",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/ElephantsDream.mp4",
+      "trailerSrc": "https://www.youtube.com/watch?v=oqxAJKy0ii4"
+    }
+  ],
+  "animeSeries": [
+    {
+      "id": 1,
+      "title": "Demon Slayer: Infinity Castle",
+      "subtitle": "Anime Film",
+      "genre": "Action • Adventure • Fantasy",
+      "duration": "2h 15m",
+      "description": "The final battle against Muzan Kibutsuji in the Infinity Castle arc.",
+      "poster": "/img/anime/a1.jpg",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/ForBiggerBlazes.mp4",
+      "trailerSrc": "https://www.youtube.com/watch?v=example-demon-slayer"
+    },
+    {
+      "id": 2,
+      "title": "Spy x Family",
+      "subtitle": "Anime Series",
+      "genre": "Action | Comedy | Family",
+      "duration": "2 Seasons",
+      "description": "A spy, an assassin, and a telepath form a fake family for their missions.",
+      "poster": "/img/anime/a2.jpg",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/BigBuckBunny.mp4",
+      "trailerSrc": "https://www.youtube.com/watch?v=H7FLcK8c-4o"
+    },
+    {
+      "id": 3,
+      "title": "One Piece: The Golden City",
+      "subtitle": "Anime Film",
+      "genre": "Action | Adventure | Fantasy",
+      "duration": "1h 45m",
+      "description": "The Straw Hat Pirates embark on an adventure in the legendary Golden City.",
+      "poster": "/img/anime/n3.jpg",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/ElephantsDream.mp4",
+      "trailerSrc": "https://www.youtube.com/watch?v=example-one-piece"
+    },
+    {
+      "id": 4,
+      "title": "Jujutsu Kaisen 0",
+      "subtitle": "Anime Film",
+      "genre": "Action | Supernatural | Dark Fantasy",
+      "duration": "1h 45m",
+      "description": "Yuta Okkotsu becomes a Jujutsu Sorcerer to control the cursed spirit haunting him.",
+      "poster": "/img/anime/n4.jpg",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/ForBiggerBlazes.mp4",
+      "trailerSrc": "https://www.youtube.com/watch?v=2Zz4AsYEofI"
+    },
+    {
+      "id": 5,
+      "title": "Chainsaw Man",
+      "subtitle": "Anime Series",
+      "genre": "Action • Horror • Dark Fantasy",
+      "duration": "1 Season",
+      "description": "Denji becomes Chainsaw Man after merging with his pet devil Pochita.",
+      "poster": "/img/anime/n5.jpg",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/BigBuckBunny.mp4",
+      "trailerSrc": "https://www.youtube.com/watch?v=Qz9fyMkQ2dQ"
+    },
+    {
+      "id": 6,
+      "title": "My Hero Academia",
+      "subtitle": "Anime Series",
+      "genre": "Action | Superhero | School",
+      "duration": "6 Seasons",
+      "description": "Izuku Midoriya trains to become a hero in a world where superpowers are common.",
+      "poster": "/img/anime/n6.jpg",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/ElephantsDream.mp4",
+      "trailerSrc": "https://www.youtube.com/watch?v=EPVkcwyLQQ8"
+    },
+    {
+      "id": 7,
+      "title": "Blue Eye Samurai",
+      "subtitle": "Netflix Anime",
+      "genre": "Action | Adventure | Drama",
+      "duration": "1 Season",
+      "description": "A mixed-race samurai seeks revenge in Edo-period Japan.",
+      "poster": "/img/anime/n7.jpg",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/ForBiggerBlazes.mp4",
+      "trailerSrc": "https://www.youtube.com/watch?v=example-blue-eye"
+    },
+    {
+      "id": 8,
+      "title": "Cyberpunk: Edgerunners",
+      "subtitle": "Netflix Anime",
+      "genre": "Action | Cyberpunk | Sci-Fi",
+      "duration": "10 Episodes",
+      "description": "A street kid becomes an edgerunner mercenary in Night City.",
+      "poster": "/img/anime/n8.jpg",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/BigBuckBunny.mp4",
+      "trailerSrc": "https://www.youtube.com/watch?v=JtqIas3bYhg"
+    },
+    {
+      "id": 9,
+      "title": "Devil May Cry",
+      "subtitle": "Anime Series",
+      "genre": "Action • Horror • Supernatural",
+      "duration": "12 Episodes",
+      "description": "Demon hunter Dante battles supernatural forces with his twin brother Vergil.",
+      "poster": "/img/anime/n9.jpg",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/ElephantsDream.mp4",
+      "trailerSrc": "https://www.youtube.com/watch?v=example-devil-may-cry"
+    },
+    {
+      "id": 10,
+      "title": "Solo Leveling",
+      "subtitle": "Anime Series",
+      "genre": "Action | Adventure | Fantasy",
+      "duration": "12 Episodes",
+      "description": "Weakest hunter Sung Jin-Woo gains the ability to level up and become stronger.",
+      "poster": "/img/anime/n10.jpg",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/ForBiggerBlazes.mp4",
+      "trailerSrc": "https://www.youtube.com/watch?v=example-solo-leveling"
+    },
+    {
+      "id": 11,
+      "title": "Black Clover",
+      "subtitle": "Anime Series",
+      "genre": "Action | Adventure | Fantasy",
+      "duration": "170 Episodes",
+      "description": "Magicless boy Asta aims to become the Wizard King in a world of magic.",
+      "poster": "/img/anime/n11.jpg",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/BigBuckBunny.mp4",
+      "trailerSrc": "https://www.youtube.com/watch?v=example-black-clover"
+    },
+    {
+      "id": 12,
+      "title": "Bleach: Thousand-Year Blood War",
+      "subtitle": "Anime Series",
+      "genre": "Action | Supernatural | Adventure",
+      "duration": "52 Episodes",
+      "description": "Ichigo Kurosaki battles the Quincy army in the final Bleach arc.",
+      "poster": "/img/anime/n12.png",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/ElephantsDream.mp4",
+      "trailerSrc": "https://www.youtube.com/watch?v=example-bleach"
+    }
+  ],
+  "hollywoodMovies": [
+    {
+      "id": 1,
+      "title": "Head of State",
+      "subtitle": "Comedy Film",
+      "genre": "Comedy • Drama • Political",
+      "duration": "1h 35m",
+      "description": "A Washington D.C. alderman becomes an unlikely presidential candidate.",
+      "poster": "/img/hollywood/h1.jpg",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/ForBiggerBlazes.mp4",
+      "trailerSrc": "https://www.youtube.com/watch?v=example-head-of-state"
+    },
+    {
+      "id": 2,
+      "title": "Havoc",
+      "subtitle": "Action Film",
+      "genre": "Action | Crime | Thriller",
+      "duration": "1h 40m",
+      "description": "A detective battles corruption while trying to save his family.",
+      "poster": "/img/hollywood/h2.jpg",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/BigBuckBunny.mp4",
+      "trailerSrc": "https://www.youtube.com/watch?v=example-havoc"
+    },
+    {
+      "id": 3,
+      "title": "Superman: Legacy",
+      "subtitle": "Superhero Film",
+      "genre": "Action | Adventure | Superhero",
+      "duration": "2h 25m",
+      "description": "Clark Kent balances his life as Superman with his human identity.",
+      "poster": "/img/hollywood/h3.jpg",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/ElephantsDream.mp4",
+      "trailerSrc": "https://www.youtube.com/watch?v=example-superman"
+    },
+    {
+      "id": 4,
+      "title": "Final Destination 6",
+      "subtitle": "Horror Film",
+      "genre": "Horror | Thriller",
+      "duration": "1h 52m",
+      "description": "Death continues to hunt survivors who cheated their fates.",
+      "poster": "/img/hollywood/h4.jpg",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/ForBiggerBlazes.mp4",
+      "trailerSrc": "https://www.youtube.com/watch?v=example-final-destination"
+    },
+    {
+      "id": 5,
+      "title": "Minecraft: The Movie",
+      "subtitle": "Adventure Film",
+      "genre": "Adventure | Animation | Family",
+      "duration": "1h 58m",
+      "description": "A young girl and her friends battle the Ender Dragon in the blocky world.",
+      "poster": "/img/hollywood/h5.jpg",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/BigBuckBunny.mp4",
+      "trailerSrc": "https://www.youtube.com/watch?v=example-minecraft"
+    },
+    {
+      "id": 6,
+      "title": "Trolls 3",
+      "subtitle": "Animation Film",
+      "genre": "Animation | Comedy | Musical",
+      "duration": "1h 35m",
+      "description": "Poppy and Branch embark on a new musical adventure to save their friends.",
+      "poster": "/img/hollywood/h6.jpg",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/ElephantsDream.mp4",
+      "trailerSrc": "https://www.youtube.com/watch?v=example-trolls3"
+    },
+    {
+      "id": 7,
+      "title": "The Electric State",
+      "subtitle": "Sci-Fi Film",
+      "genre": "Sci-Fi | Adventure | Drama",
+      "duration": "2h 15m",
+      "description": "A teenage girl traverses a strange alternate 1997 America with her robot companion.",
+      "poster": "/img/hollywood/h7.jpg",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/ForBiggerBlazes.mp4",
+      "trailerSrc": "https://www.youtube.com/watch?v=example-electric-state"
+    },
+    {
+      "id": 8,
+      "title": "The Old Guard 2",
+      "subtitle": "Action Film",
+      "genre": "Action | Adventure | Fantasy",
+      "duration": "2h 05m",
+      "description": "Immortal mercenaries return to face their greatest threat yet.",
+      "poster": "/img/hollywood/h8.jpg",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/BigBuckBunny.mp4",
+      "trailerSrc": "https://www.youtube.com/watch?v=example-old-guard2"
+    }
+  ],
+  "animationMovies": [
+    {
+      "id": 1,
+      "title": "Elio",
+      "subtitle": "Pixar Animation",
+      "genre": "Animation • Adventure • Sci-Fi",
+      "duration": "1h 42m",
+      "description": "A boy is mistakenly beamed to the Galactic Federation and becomes Earth's ambassador.",
+      "poster": "/img/aniamtion/p2.jpg",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/ElephantsDream.mp4",
+      "trailerSrc": "https://www.youtube.com/watch?v=example-elio"
+    },
+    {
+      "id": 2,
+      "title": "The Sea Beast",
+      "subtitle": "Netflix Animation",
+      "genre": "Animation | Adventure | Fantasy",
+      "duration": "1h 59m",
+      "description": "A legendary sea monster hunter meets a young girl who changes his perspective.",
+      "poster": "/img/aniamtion/p3.jpg",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/ForBiggerBlazes.mp4",
+      "trailerSrc": "https://www.youtube.com/watch?v=example-sea-beast"
+    },
+    {
+      "id": 3,
+      "title": "Puss in Boots: The Last Wish",
+      "subtitle": "DreamWorks Animation",
+      "genre": "Animation | Adventure | Comedy",
+      "duration": "1h 42m",
+      "description": "Puss in Boots discovers his passion for life when he learns he's used 8 of his 9 lives.",
+      "poster": "/img/aniamtion/p4.jpg",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/BigBuckBunny.mp4",
+      "trailerSrc": "https://www.youtube.com/watch?v=tHb7WlgyaUc"
+    },
+    {
+      "id": 4,
+      "title": "The Mitchells vs. The Machines",
+      "subtitle": "Sony Animation",
+      "genre": "Animation | Adventure | Comedy",
+      "duration": "1h 54m",
+      "description": "A quirky family must save the world from a robot apocalypse during a road trip.",
+      "poster": "/img/aniamtion/p5.jpg",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/ElephantsDream.mp4",
+      "trailerSrc": "https://www.youtube.com/watch?v=example-mitchells"
+    },
+    {
+      "id": 5,
+      "title": "Megamind 2",
+      "subtitle": "DreamWorks Animation",
+      "genre": "Animation • Comedy • Superhero",
+      "duration": "1h 38m",
+      "description": "The former supervillain turned superhero faces new challenges in Metro City.",
+      "poster": "/img/aniamtion/p6.jpg",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/ForBiggerBlazes.mp4",
+      "trailerSrc": "https://www.youtube.com/watch?v=example-megamind2"
+    },
+    {
+      "id": 6,
+      "title": "The Secret Life of Pets 3",
+      "subtitle": "Illumination Animation",
+      "genre": "Animation | Comedy | Adventure",
+      "duration": "1h 30m",
+      "description": "Max and his furry friends embark on their biggest adventure yet across the city.",
+      "poster": "/img/aniamtion/p7.jpg",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/BigBuckBunny.mp4",
+      "trailerSrc": "https://www.youtube.com/watch?v=example-pets3"
+    },
+    {
+      "id": 7,
+      "title": "Over the Moon",
+      "subtitle": "Netflix Animation",
+      "genre": "Animation | Adventure | Musical",
+      "duration": "1h 35m",
+      "description": "A girl builds a rocket to the moon to prove a legendary moon goddess exists.",
+      "poster": "/img/aniamtion/p8.jpeg",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/ElephantsDream.mp4",
+      "trailerSrc": "https://www.youtube.com/watch?v=26DIABx44Tw"
+    },
+    {
+      "id": 8,
+      "title": "Next Gen",
+      "subtitle": "Netflix Animation",
+      "genre": "Animation | Sci-Fi | Action",
+      "duration": "1h 45m",
+      "description": "A lonely girl forms an unlikely friendship with a top-secret robot.",
+      "poster": "/img/aniamtion/p10.jpg",
+      "videoSrc": "https://commondatastorage.googleapis.com/gtv-videos-library/sample/BigBuckBunny.mp4",
+      "trailerSrc": "https://www.youtube.com/watch?v=example-nextgen"
+    }
+  ]
+}

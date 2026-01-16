@@ -1,0 +1,578 @@
+ <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Watchlist | QuickShow</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.css" />
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    animation: {
+                        'spin-slow': 'spin 8s linear infinite',
+                        'spin-fast': 'spin 2s linear infinite',
+                        'laser-swipe': 'laserSwipe 1.5s ease-in-out',
+                        'pulse-glow': 'pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'fade-in': 'fadeIn 0.5s ease-out',
+                        'slide-up': 'slideUp 0.6s ease-out',
+                    },
+                    keyframes: {
+                        laserSwipe: {
+                            '0%': { left: '-100%', opacity: '0' },
+                            '50%': { opacity: '0.8' },
+                            '100%': { left: '100%', opacity: '0' }
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' }
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --primary: #ff0015;
+            --bg: #030303;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .movie-card {
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+            background: #0d0d0d;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+        }
+
+        .movie-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            border-color: rgba(255, 0, 21, 0.4);
+            box-shadow: 0 30px 60px -12px rgba(255, 0, 0, 0.25);
+        }
+
+        .glass-panel {
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.95) 30%, rgba(0, 0, 0, 0) 100%);
+            backdrop-filter: blur(8px);
+            transform: translateY(100%);
+            transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .movie-card:hover .glass-panel {
+            transform: translateY(0);
+        }
+
+        #customModal {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(0px);
+        }
+
+        #customModal.active {
+            opacity: 1;
+            pointer-events: auto;
+            backdrop-filter: blur(12px);
+        }
+
+        .modal-content {
+            transform: scale(0.9) translateY(20px);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        #customModal.active .modal-content {
+            transform: scale(1) translateY(0);
+        }
+
+        .watch-now-btn {
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .glow-red {
+            box-shadow: 0 0 15px rgba(255, 0, 21, 0.5);
+        }
+
+        .notification {
+            z-index: 9999;
+        }
+
+        .line-clamp-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        @keyframes fadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+    </style>
+</head>
+
+<body class="min-h-screen">
+
+    <!-- Notification Container -->
+    <div id="notificationContainer" class="fixed top-6 right-6 z-[9999]"></div>
+
+    <!-- Clear Modal -->
+    <div id="customModal"
+        class="fixed inset-0 z-[1000] flex items-center justify-center bg-black/80 opacity-0 pointer-events-none px-6">
+        <div
+            class="modal-content w-full max-w-md bg-[#0d0d0d] border border-white/10 rounded-[2.5rem] p-10 text-center shadow-[0_0_50px_rgba(255,0,0,0.15)]">
+            <div class="w-20 h-20 bg-red-600/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                <i class="ri-delete-bin-7-line text-4xl text-red-600"></i>
+            </div>
+            <h2 class="text-3xl font-black italic uppercase tracking-tighter mb-4">Wipe List?</h2>
+            <p class="text-gray-400 text-sm font-medium leading-relaxed mb-10">Are you sure you want to clear your
+                entire watchlist? This action cannot be undone.</p>
+            <div class="flex gap-4">
+                <button onclick="closeModal()"
+                    class="flex-1 py-4 rounded-2xl text-[10px] font-black uppercase tracking-widest text-gray-500 hover:bg-white/5 transition-all">
+                    Cancel
+                </button>
+                <button onclick="confirmClear()"
+                    class="flex-1 bg-red-600 py-4 rounded-2xl text-[10px] font-black uppercase tracking-widest text-white hover:bg-red-700 transition-all shadow-lg shadow-red-600/20">
+                    Yes, Wipe It
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Background -->
+    <div class="fixed inset-0 min-h-screen w-full overflow-hidden -z-20">
+        <div class="absolute inset-0 bg-[#0a0505]"></div>
+        <div class="absolute top-10 left-10 w-96 h-96 bg-red-900/10 rounded-full blur-[120px] opacity-40"></div>
+        <div class="absolute bottom-16 right-16 w-120 h-120 bg-red-900/10 rounded-full blur-[120px] opacity-40"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="main-nav"
+        class="fixed top-0 left-0 w-full z-[100] px-2 py-8 transition-all duration-700 pointer-events-none">
+        <div class="max-w-7xl mx-auto flex items-center justify-between pointer-events-auto">
+
+            <div class="flex items-center group cursor-pointer">
+                <div class="relative flex items-center gap-2">
+                    <div
+                        class="w-2 h-8 bg-red-600 rounded-full group-hover:h-10 transition-all duration-500 shadow-[0_0_15px_rgba(220,38,38,0.5)]">
+                    </div>
+                    <span class="text-3xl font-black text-white tracking-tighter italic">
+                        <span class="text-red-600 not-italic">Q</span>uick<span class="text-red-600">S.</span>
+                    </span>
+                </div>
+            </div>
+
+            <div class="hidden md:block relative">
+                <div
+                    class="relative bg-black/40 backdrop-blur-3xl border border-white/10 rounded-[30px] p-1.5 shadow-2xl">
+                    <div id="nav-slider"
+                        class="absolute top-1.5 left-1.5 h-[calc(100%-12px)] bg-gradient-to-r from-red-600 to-red-500 rounded-[25px] transition-all duration-[600ms] ease-[cubic-bezier(0.34,1.56,0.64,1)] z-0 shadow-lg shadow-red-600/30">
+                        <div class="absolute top-0 left-0 w-full h-[1px] bg-white/20 rounded-full"></div>
+                    </div>
+                    <ul class="relative z-10 flex items-center list-none m-0 p-0">
+                        <li><a href="index.html"
+                                class="nav-link px-8 py-3.5 text-[11px] font-black uppercase tracking-[0.2em] inline-block">Home</a>
+                        </li>
+                        <li><a href="movies.html"
+                                class="nav-link px-8 py-3.5 text-[11px] font-black uppercase tracking-[0.2em] inline-block">Movies</a>
+                        </li>
+                        <li><a href="theaters.html"
+                                class="nav-link px-8 py-3.5 text-[11px] font-black uppercase tracking-[0.2em] inline-block">Theaters</a>
+                        </li>
+                        <li><a href="releases.html"
+                                class="nav-link px-8 py-3.5 text-[11px] font-black uppercase tracking-[0.2em] inline-block">Releases</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <div class="flex items-center bg-black/40 border border-white/5 rounded-2xl p-1 backdrop-blur-xl">
+                    <div id="search-box" class="flex items-center overflow-hidden transition-all duration-500 w-10">
+                        <button onclick="toggleSearch()"
+                            class="w-10 h-10 flex-shrink-0 flex items-center justify-center text-gray-400 hover:text-white transition-colors">
+                            <i class="ri-search-line text-lg"></i>
+                        </button>
+                        <input type="text" id="search-input" placeholder="Search..."
+                            class="bg-transparent border-none outline-none text-white text-[12px] w-full px-2 opacity-0 transition-opacity">
+                    </div>
+                    <div class="w-[1px] h-4 bg-white/10 mx-1"></div>
+                    <a href="watchlater.html">
+                        <button title="Watch Later"
+                            class="relative w-10 h-10 flex items-center justify-center text-gray-400 hover:text-red-500 transition-all">
+                            <i class="ri-time-line text-lg"></i>
+                            <span
+                                class="absolute top-2.5 right-2.5 w-1.5 h-1.5 bg-red-600 rounded-full shadow-[0_0_5px_#dc2626]"></span>
+                        </button>
+                    </a>
+                </div>
+                <a href="vip.html">
+                    <button
+                        class="group relative flex items-center gap-2 px-6 py-3.5 rounded-2xl transition-all duration-500 hover:scale-110 active:scale-95 overflow-hidden shadow-[0_0_50px_rgba(251,191,36,0.15)]">
+                        <div
+                            class="absolute inset-0 bg-[conic-gradient(from_0deg,transparent_30%,#fbbf24,transparent_60%,#fbbf24)] animate-spin-slow group-hover:animate-spin-fast">
+                        </div>
+                        <div class="absolute inset-[1.5px] bg-[#080808] rounded-[15px] z-10"></div>
+                        <div class="relative z-20 flex items-center gap-2.5">
+                            <i class="ri-vip-crown-fill text-amber-500 text-base"></i>
+                            <span
+                                class="text-[10px] font-black uppercase tracking-[0.2em] bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-500 bg-clip-text text-transparent">Get
+                                VIP</span>
+                        </div>
+                        <div
+                            class="absolute top-0 -inset-full h-full w-[200%] z-30 block transform -skew-x-[30deg] bg-gradient-to-r from-transparent via-white/30 to-transparent group-hover:animate-laser-swipe">
+                        </div>
+                    </button>
+                </a>
+
+                <a href="login.html">
+                    <button
+                        class="group relative px-7 py-3.5 bg-white rounded-2xl overflow-hidden transition-all duration-500 hover:shadow-[0_0_20px_rgba(255,255,255,0.1)] active:scale-95">
+                        <span
+                            class="relative z-10 text-[10px] font-black uppercase tracking-[0.2em] text-black group-hover:text-white transition-colors duration-500">Login</span>
+                        <div
+                            class="absolute inset-0 bg-red-600 translate-y-full group-hover:translate-y-0 transition-transform duration-500">
+                        </div>
+                    </button>
+                </a>
+
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-6 pt-48 pb-20">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+            <div>
+                <span class="text-red-600 text-[10px] font-black tracking-[0.4em] uppercase mb-3 block">Your Private
+                    Collection</span>
+                <h1 class="text-6xl md:text-8xl font-black italic uppercase tracking-tighter leading-none">
+                    Watch <span class="text-red-600 not-italic">List.</span>
+                </h1>
+            </div>
+            <div
+                class="flex items-center gap-4 bg-zinc-900/40 border border-white/5 rounded-3xl px-8 py-5 backdrop-blur-2xl">
+                <div class="text-right">
+                    <p class="text-[9px] font-bold text-gray-500 uppercase tracking-widest mb-1">Total Content</p>
+                    <p id="movieCount" class="text-xl font-black text-white italic">0 Titles Loaded</p>
+                </div>
+                <div class="w-[1px] h-10 bg-white/10"></div>
+                <div class="w-12 h-12 rounded-2xl bg-red-600/10 flex items-center justify-center">
+                    <i class="ri-clapperboard-line text-2xl text-red-600"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search and Filter -->
+        <div
+            class="mb-16 bg-white/[0.02] backdrop-blur-2xl border border-white/5 rounded-[2.5rem] p-4 flex flex-col md:flex-row items-center justify-between gap-6 shadow-2xl">
+            <div class="flex items-center gap-4 w-full md:w-auto px-6">
+                <i class="ri-search-2-line text-xl text-red-600"></i>
+                <input type="text" id="watchlistSearch" placeholder="Filter your watchlist..."
+                    onkeyup="filterWatchlist()"
+                    class="bg-transparent border-none outline-none text-sm w-full md:w-80 font-medium placeholder:text-gray-600">
+            </div>
+            <div class="flex items-center gap-3 w-full md:w-auto">
+                <button onclick="clearAll()"
+                    class="flex-1 md:flex-none px-8 py-4 text-[10px] font-black uppercase tracking-widest text-gray-500 hover:text-red-600 hover:bg-red-600/10 rounded-2xl transition-all">
+                    Wipe List
+                </button>
+                <a href="index.html"
+                    class="flex-1 md:flex-none bg-white text-black px-10 py-4 rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-red-600 hover:text-white transition-all shadow-xl">
+                    + Add Movies
+                </a>
+            </div>
+        </div>
+
+        <!-- Watchlist Grid -->
+        <div id="watchLaterGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-14"></div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden flex-col items-center justify-center py-32">
+            <div class="relative mb-8">
+                <div class="absolute inset-0 bg-red-600/20 blur-[100px] rounded-full"></div>
+                <div
+                    class="w-36 h-36 bg-zinc-900/80 border border-white/10 rounded-[2.5rem] flex items-center justify-center relative z-10 rotate-12">
+                    <i class="ri-film-line text-7xl text-zinc-700"></i>
+                </div>
+            </div>
+            <h3 class="text-3xl font-black text-gray-500 italic uppercase tracking-tighter text-center">Your list is
+                empty</h3>
+            <a href="index.html"
+                class="mt-10 bg-red-600 text-white px-14 py-5 rounded-2xl font-black text-xs tracking-[0.2em]">BROWSE
+                MOVIES</a>
+        </div>
+    </main>
+
+    <script>
+        // Watch Later Page Functions
+        function getVault() {
+            try {
+                const data = localStorage.getItem('watchLater');
+                return data ? JSON.parse(data) : [];
+            } catch (error) {
+                console.error('Error getting vault:', error);
+                return [];
+            }
+        }
+
+        function renderVault() {
+            const grid = document.getElementById('watchLaterGrid');
+            const count = document.getElementById('movieCount');
+            const empty = document.getElementById('emptyState');
+            const list = getVault();
+
+            grid.innerHTML = '';
+            
+            if (list.length === 0) {
+                count.innerText = '0 Titles Loaded';
+                empty.classList.replace('hidden', 'flex');
+                return;
+            }
+
+            empty.classList.replace('flex', 'hidden');
+            count.innerText = `${list.length} Title${list.length > 1 ? 's' : ''} Saved`;
+
+            list.forEach((movie, index) => {
+                // Safe string escaping
+                const safeTitle = movie.title ? movie.title.replace(/'/g, "\\'").replace(/"/g, '&quot;') : '';
+                const safeDescription = movie.description ? movie.description.replace(/'/g, "\\'").replace(/"/g, '&quot;') : '';
+                const safePoster = movie.poster || movie.image || 'https://via.placeholder.com/500x750/ff0015/ffffff?text=No+Poster';
+                const safeGenre = movie.genre || 'Unknown';
+                const safeYear = movie.year || 'N/A';
+                const safeDuration = movie.duration || 'N/A';
+                const safeVideoSrc = movie.videoSrc || '';
+                const safeSubtitle = movie.subtitle || 'My Vault';
+
+                grid.innerHTML += `
+<div class="movie-card group aspect-[2/3] rounded-[2rem] overflow-hidden shadow-2xl relative bg-[#050505] border border-white/[0.05] transition-all duration-[0.7s] cubic-bezier(0.19, 1, 0.22, 1) hover:-translate-y-[1.5rem] hover:shadow-[0_20px_50px_rgba(0,0,0,0.5)] hover:border-white/10">
+    
+    <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black/90 z-20 pointer-events-none"></div>
+
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_-20%,rgba(220,38,38,0.2),transparent_60%)] opacity-0 group-hover:opacity-100 transition-opacity duration-700 z-20 mix-blend-overlay"></div>
+
+    <img src="${safePoster}" alt="${safeTitle}" 
+        class="w-full h-full object-cover transition-all duration-[2s] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] group-hover:scale-110 group-hover:brightness-[0.4]"
+        onerror="this.src='https://via.placeholder.com/500x750/ff0015/ffffff?text=No+Poster'">
+
+    <button onclick="removeFromVault('${movie.id}', '${safeTitle}')" 
+        class="absolute top-6 right-6 z-40 w-12 h-12 rounded-full bg-white/5 backdrop-blur-xl border border-white/10 text-white/80 flex items-center justify-center opacity-0 scale-90 group-hover:opacity-100 group-hover:scale-100 hover:bg-red-600 hover:border-red-500 hover:text-white hover:rotate-90 transition-all duration-500">
+        <i class="ri-close-fill text-xl"></i>
+    </button>
+
+    <div class="absolute inset-0 p-8 z-30 flex flex-col justify-end">
+        
+        <div class="transform translate-y-20 opacity-0 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-[0.8s] cubic-bezier(0.34, 1.56, 0.64, 1) delay-100">
+            
+            <div class="flex items-center gap-3 mb-4">
+                <span class="px-2 py-1 bg-red-600/20 border border-red-600/40 text-[10px] font-bold uppercase tracking-[0.2em] text-red-500 rounded-md backdrop-blur-md">${safeSubtitle}</span>
+                <div class="h-[1px] flex-grow bg-gradient-to-r from-white/20 to-transparent"></div>
+            </div>
+
+            <h3 class="text-3xl md:text-4xl font-black italic uppercase leading-[0.9] mb-6 tracking-tight text-white drop-shadow-xl">
+                ${safeTitle}
+            </h3>
+            
+            <div class="text-gray-400 text-xs font-medium mb-4">
+                ${safeGenre} • ${safeDuration}
+            </div>
+            
+            <p class="text-gray-400 text-xs md:text-sm font-medium mb-8 line-clamp-2 leading-relaxed">
+                ${safeDescription}
+            </p>
+            
+            <!-- Watch Now Button -->
+            <button onclick="playMovie(${movie.id}, '${safeTitle}', '${safeDescription}', '${safePoster}', '${safeGenre}', '${safeYear}', '${safeDuration}', '${safeVideoSrc}')" 
+                class="watch-now-btn w-full h-14 bg-white/10 backdrop-blur-md border border-white/10 rounded-[1.5rem] flex items-center justify-center overflow-hidden transition-all duration-500 hover:bg-white hover:scale-[1.02] hover:shadow-[0_0_30px_rgba(255,255,255,0.2)] group/btn">
+                
+                <div class="absolute inset-0 bg-gradient-to-r from-red-600 to-red-500 translate-y-full group-hover/btn:translate-y-0 transition-transform duration-[0.6s] cubic-bezier(0.23, 1, 0.32, 1)"></div>
+                
+                <div class="relative z-10 flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-full bg-black/50 backdrop-blur-md group-hover/btn:bg-white flex items-center justify-center transition-all duration-300 shadow-lg">
+                        <i class="ri-play-fill text-white group-hover/btn:text-red-600 text-lg ml-0.5"></i>
+                    </div>
+                    <span class="text-white font-bold uppercase text-[11px] tracking-[0.2em] transition-colors duration-300 group-hover/btn:text-white">
+                        Watch Now
+                    </span>
+                </div>
+            </button>
+        </div>
+    </div>
+
+    <div class="absolute inset-0 border-[0.5px] border-white/0 group-hover:border-white/10 rounded-[2rem] transition-all duration-700 pointer-events-none z-40 mix-blend-difference"></div>
+</div>`;
+            });
+        }
+
+        function removeFromVault(id, title) {
+            if (!confirm(`Are you sure you want to remove "${title}" from your watchlist?`)) {
+                return;
+            }
+            
+            try {
+                let list = getVault().filter(m => m.id != id);
+                localStorage.setItem('watchLater', JSON.stringify(list));
+                renderVault();
+                showNotification(`"${title}" removed from watchlist`, 'success');
+            } catch (error) {
+                console.error('Error removing from vault:', error);
+                showNotification('Error removing movie', 'error');
+            }
+        }
+
+        // Function to play movie
+        function playMovie(id, title, description, poster, genre, year, duration, videoSrc) {
+            try {
+                const movieData = {
+                    id: id,
+                    title: title,
+                    description: description,
+                    poster: poster,
+                    genre: genre,
+                    year: year,
+                    duration: duration,
+                    videoSrc: videoSrc,
+                    trailerSrc: '',
+                    subtitle: ''
+                };
+                
+                localStorage.setItem('currentMovie', JSON.stringify(movieData));
+                window.location.href = 'player.html';
+            } catch (error) {
+                console.error('Error playing movie:', error);
+                showNotification('Error loading movie', 'error');
+            }
+        }
+
+        // Filter watchlist function
+        function filterWatchlist() {
+            const searchTerm = document.getElementById('watchlistSearch').value.toLowerCase();
+            const movieCards = document.querySelectorAll('.movie-card');
+            let visibleCount = 0;
+            
+            movieCards.forEach(card => {
+                const title = card.querySelector('h3').textContent.toLowerCase();
+                const description = card.querySelector('p').textContent.toLowerCase();
+                const genre = card.querySelector('.text-xs.font-medium').textContent.toLowerCase();
+                
+                if (title.includes(searchTerm) || description.includes(searchTerm) || genre.includes(searchTerm)) {
+                    card.style.display = 'block';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            
+            // Update count
+            document.getElementById('movieCount').textContent = `${visibleCount} Title${visibleCount !== 1 ? 's' : ''} Found`;
+        }
+
+        /* --- Modal Functions --- */
+        const modal = document.getElementById('customModal');
+
+        function clearAll() {
+            modal.classList.add('active');
+        }
+
+        function closeModal() {
+            modal.classList.remove('active');
+        }
+
+        function confirmClear() {
+            try {
+                localStorage.removeItem('watchLater');
+                renderVault();
+                closeModal();
+                showNotification('Watchlist cleared successfully', 'success');
+            } catch (error) {
+                console.error('Error clearing watchlist:', error);
+                showNotification('Error clearing watchlist', 'error');
+            }
+        }
+
+        /* --- Notification Function --- */
+        function showNotification(message, type = 'success') {
+            try {
+                const container = document.getElementById('notificationContainer');
+                const notification = document.createElement('div');
+                
+                notification.className = `mb-3 px-6 py-4 rounded-2xl font-bold text-sm backdrop-blur-xl border animate-slide-up ${
+                    type === 'success' 
+                        ? 'bg-green-600/20 text-green-400 border-green-600/30' 
+                        : 'bg-red-600/20 text-red-400 border-red-600/30'
+                }`;
+                notification.textContent = message;
+                
+                container.appendChild(notification);
+                
+                setTimeout(() => {
+                    notification.style.animation = 'fadeOut 0.3s ease-out';
+                    setTimeout(() => {
+                        if (notification.parentNode) {
+                            notification.parentNode.removeChild(notification);
+                        }
+                    }, 300);
+                }, 3000);
+            } catch (error) {
+                console.error('Error showing notification:', error);
+            }
+        }
+
+        /* --- Navigation Search --- */
+        function toggleSearch() {
+            const searchBox = document.getElementById('search-box');
+            const searchInput = document.getElementById('search-input');
+            
+            if (searchBox.style.width === '250px') {
+                searchBox.style.width = '40px';
+                searchInput.style.opacity = '0';
+                searchInput.value = '';
+            } else {
+                searchBox.style.width = '250px';
+                setTimeout(() => {
+                    searchInput.style.opacity = '1';
+                    searchInput.focus();
+                }, 50);
+            }
+        }
+
+        // Handle search input
+        document.getElementById('search-input')?.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                const searchTerm = e.target.value.trim();
+                if (searchTerm) {
+                    window.location.href = `movies.html?search=${encodeURIComponent(searchTerm)}`;
+                }
+            }
+        });
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            renderVault();
+            
+            // Filter on search input
+            document.getElementById('watchlistSearch')?.addEventListener('input', filterWatchlist);
+        });
+
+        // Fallback for window.onload
+        window.onload = function() {
+            if (!document.getElementById('watchLaterGrid').innerHTML) {
+                renderVault();
+            }
+        };
+    </script>
+</body>
+</html>
